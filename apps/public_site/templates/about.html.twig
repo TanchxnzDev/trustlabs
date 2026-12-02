@@ -1,0 +1,68 @@
+{% extends "layouts/public.html.twig" %}
+{% import "partials/heroicons.html.twig" as hi %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'ESTABLISHED IN THAILAND',
+    title: 'ABOUT TRUST LAB',
+    desc: 'สถาบันอิสระระดับมืออาชีพเพื่อการตรวจสอบและรับรองสินค้าแบรนด์เนมหรูหรา มุ่งสร้างมาตรฐานความโปร่งใสในตลาดสินค้าลักชัวรีมือสองของเมืองไทย',
+  } %}
+
+  <section class="tl-story">
+    <div class="tl-container">
+      <div class="tl-story__grid">
+        <div class="tl-story__text">
+          <h2 class="tl-sec-title">OUR MISSION &amp; STORY</h2>
+          <div class="tl-story__body">
+            <p><strong>TRUST LAB THAILAND</strong> ก่อตั้งขึ้นจากความตั้งใจที่จะแก้ปัญหาช่องโหว่ความไม่ชัดเจนและความกังวลในกลุ่มผู้บริโภคสินค้าแบรนด์เนมหรูหรา ทั้งกระเป๋าและนาฬิกา เนื่องจากในปัจจุบันมีสินค้าลอกเลียนแบบเกรดพรีเมียม (Super Copy) เผยแพร่ในตลาดเป็นจำนวนมาก ซึ่งยากต่อการสังเกตด้วยตาเปล่าทั่วไป</p>
+            <p>เราเชื่อว่า "ความมั่นใจ" เป็นหัวใจสำคัญของการหมุนเวียนสินค้าลักชัวรีมือสอง เราจึงรวบรวมกลุ่มนักตรวจสอบแบรนด์เนมที่มีประสบการณ์และใบรับรองวิชาชีพสากล ร่วมมือกับผู้เชี่ยวชาญเทคโนโลยีระดับห้องปฏิบัติการ พัฒนาเกณฑ์การตรวจสอบมากกว่า 100 จุดตรวจสอบ (Checkpoints) เพื่อเป็นเกณฑ์สากลอย่างแท้จริง</p>
+          </div>
+        </div>
+        <div class="tl-story__card">
+          <div class="tl-story__kicker">TRUST STANDARDS</div>
+          <blockquote class="tl-story__quote">"เราไม่ใช่ตัวแทนขาย เราไม่ตั้งราคารับซื้อ และเราไม่มีส่วนเกี่ยวข้องกับผลกำไรของการค้าสินค้าใดๆ หน้าที่เดียวของเราคือ การค้นหาความจริงเพื่อให้คุณอุ่นใจ"</blockquote>
+          <div class="tl-story__sign">
+            <div class="tl-story__avatar">TL</div>
+            <div>
+              <h4>คณะกรรมการตรวจสอบอิสระ</h4>
+              <p>TRUST LAB THAILAND</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% set values = [
+    {title: 'INTEGRITY', label: 'ความซื่อสัตย์เป็นธรรม', icon: 'badge-check', description: 'เราทำหน้าที่เป็นหน่วยงานตรวจสอบอิสระที่มีความเป็นกลางสูงสุด ไม่ยุ่งเกี่ยวกับการซื้อขาย ทำให้ผลตรวจมีความยุติธรรมและไร้ผลประโยชน์ทับซ้อน'},
+    {title: 'PRECISION', label: 'ความแม่นยำขั้นสูง', icon: 'clipboard-check', description: 'การตรวจสอบทุกชิ้นงานต้องครอบคลุมมากกว่า 100 จุดตรวจสอบ (Checkpoints) ทั้งรอยเย็บ ด้าย โครงสร้าง ฮาร์ดแวร์ ตลอดจนแผ่นชิปเทคโนโลยี'},
+    {title: 'ADVANCED SCIENCE', label: 'เทคโนโลยีและเครื่องมือวิทยาศาสตร์', icon: 'zoom-in', description: 'เราผสานความสามารถของผู้เชี่ยวชาญร่วมกับเครื่องมือระดับห้องวิจัยวิทยาศาสตร์ เช่น กล้องจุลทรรศน์อิเล็กทรอนิกส์ และเครื่องตรวจจับคลื่นแม่เหล็กไฟฟ้า'},
+    {title: 'TRUST SECURED', label: 'ระบบใบเซอร์ยืนยันความปลอดภัย', icon: 'shield-check', description: 'รหัสและ QR Code ใบรับรองผลของเราสามารถตรวจสอบออนไลน์แบบเรียลไทม์ได้ตลอด 24 ชั่วโมง พร้อมระบบป้องกันการปลอมแปลงและลายน้ำใบเซอร์พิเศษ'},
+  ] %}
+  <section class="tl-values">
+    <div class="tl-container tl-stack-16">
+      <div class="tl-sec-head">
+        <h2 class="tl-sec-title">OUR CORE VALUES</h2>
+        <p>เสาหลักสำคัญ 4 ประการที่คณะทำงานของ TRUST LAB ยึดมั่นในการให้บริการตรวจสอบสินค้าแบรนด์เนมแก่พันธมิตรและลูกค้าทุกราย</p>
+      </div>
+      <div class="tl-values__grid">
+        {% for v in values %}
+          <div class="tl-values__card">
+            <div class="tl-values__icon">{{ hi.svg(v.icon, 'tl-i8', 1.5) }}</div>
+            <div class="tl-values__text">
+              <span>{{ v.title }}</span>
+              <h3>{{ v.label }}</h3>
+              <p>{{ v.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

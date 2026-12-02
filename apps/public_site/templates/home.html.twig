@@ -1,0 +1,259 @@
+{% extends "layouts/public.html.twig" %}
+{% import "partials/heroicons.html.twig" as hi %}
+
+{% block head %}
+{# The first hero slide is the largest paint on the home page: fetch it early. #}
+<link rel="preload" as="image" type="image/webp" href="{{ webp_url(t.hero.slides[0].image) }}" fetchpriority="high">
+{% endblock %}
+
+{% block content %}
+<main class="tl-main">
+  {% include "partials/header.html.twig" %}
+
+  {# ---------------- HeroBanner ---------------- #}
+  {% set hero = t.hero %}
+  <section class="tl-hero" data-hero>
+    <div class="tl-hero__bg">
+      {% for s in hero.slides %}
+        {{ picture(s.image, {alt: 'TRUST LAB THAILAND Hero banner', class: 'tl-hero__img' ~ (loop.first ? ' is-active' : ''), 'data-hero-img': true, loading: loop.first ? false : 'lazy', fetchpriority: loop.first ? 'high' : false, decoding: loop.first ? false : 'async'}) }}
+      {% endfor %}
+      <div class="tl-hero__shade-x"></div>
+      <div class="tl-hero__shade-y"></div>
+    </div>
+
+    <div class="tl-hero__counter"><span data-hero-index>01</span> / {{ '%02d'|format(hero.slides|length) }}</div>
+
+    <div class="tl-container tl-hero__content">
+      <div class="tl-hero__inner">
+        {% for s in hero.slides %}
+          <div class="tl-hero__slide{{ loop.first ? ' is-active' }}" data-hero-slide{{ loop.first ? '' : ' hidden' }}>
+            <p class="tl-hero__eyebrow">{{ s.eyebrow }}</p>
+            <h1 class="tl-hero__title">TRUST LAB THAILAND<span>VERIFY INSPECT ASSURE</span></h1>
+            <p class="tl-hero__desc">{{ s.description }}</p>
+          </div>
+        {% endfor %}
+
+        <div class="tl-hero__cta">
+          <a href="{{ path('booking') }}" class="tl-btn tl-btn--white">{{ hero.bookAuth }}</a>
+          <a href="{{ path('verify') }}" class="tl-btn tl-btn--outline-white">{{ hero.verifyCert }}</a>
+          <a href="{{ path('partner') }}" class="tl-btn tl-btn--ghost">{{ hero.becomePartner }}{{ hi.svg('chevron-right', 'tl-i4') }}</a>
+        </div>
+
+        <div class="tl-hero__dots">
+          {% for s in hero.slides %}
+            <button type="button" class="tl-hero__dot{{ loop.first ? ' is-active' }}" data-hero-dot="{{ loop.index0 }}" aria-label="Go to slide {{ loop.index }}"></button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="tl-hero__arrow tl-hero__arrow--prev" data-hero-prev aria-label="Previous slide">{{ hi.svg('chevron-left', 'tl-i5') }}</button>
+    <button type="button" class="tl-hero__arrow tl-hero__arrow--next" data-hero-next aria-label="Next slide">{{ hi.svg('chevron-right', 'tl-i5') }}</button>
+  </section>
+
+  {# ---------------- WhyTrustLab ---------------- #}
+  {% set why = t.why %}
+  {% set whyIcons = {experts: 'badge-check', checkpoints: 'clipboard-check', equipment: 'zoom-in', service: 'shield-check'} %}
+  <section class="tl-why">
+    <div class="tl-container">
+      <h2 class="tl-why__title">{{ why.heading }}</h2>
+      <p class="tl-why__sub">{{ why.subHeading }}</p>
+      <div class="tl-why__grid">
+        {% for f in why.features %}
+          <div class="tl-why__card">
+            <div class="tl-why__icon">{{ hi.svg(whyIcons[f.key], 'tl-i10', 1.5) }}</div>
+            <div class="tl-why__text">
+              <h3>{{ f.title }}</h3>
+              <p>{{ f.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------------- CheckpointsCarousel ---------------- #}
+  {% set cp = t.checkpoints %}
+  {% set cpIcons = {material: 'document', hardware: 'lock', interior: 'menu-alt', serial: 'document-text', advanced: 'zoom-in'} %}
+  <section class="tl-cp" data-checkpoints>
+    <div class="tl-container">
+      <div class="tl-cp__grid">
+        <div class="tl-cp__left">
+          <h2 class="tl-cp__title">{{ cp.headline|raw }}</h2>
+          <p class="tl-cp__sub">{{ cp.subHeadline }}</p>
+          <p class="tl-cp__desc">{{ cp.description }}</p>
+          <div class="tl-cp__btn-wrap">
+            <a href="{{ path('services') }}" class="tl-cp__btn">{{ cp.button }}{{ hi.svg('chevron-right', 'tl-i4') }}</a>
+          </div>
+          <div class="tl-cp__nav">
+            <button type="button" data-cp-prev aria-label="Previous slide">{{ hi.svg('chevron-left', 'tl-i4') }}</button>
+            <button type="button" data-cp-next aria-label="Next slide">{{ hi.svg('chevron-right', 'tl-i4') }}</button>
+          </div>
+        </div>
+        <div class="tl-cp__right">
+          <div class="tl-cp__track" data-cp-track>
+            {% for c in cp.categories %}
+              <div class="tl-cp__card{{ loop.index0 < 3 ? '' : ' is-hidden' }}" data-cp-card="{{ loop.index0 }}">
+                <div class="tl-cp__cover">
+                  {{ picture(c.image, {alt: c.title, loading: 'lazy', decoding: 'async'}, '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw') }}
+                  <div class="tl-cp__cover-shade"></div>
+                  <div class="tl-cp__badge">{{ hi.svg(cpIcons[c.key], 'tl-i5', 1.5) }}</div>
+                </div>
+                <div class="tl-cp__body">
+                  <div><h3>{{ c.title }}</h3></div>
+                  <p>{{ c.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="tl-cp__dots">
+            {% for c in cp.categories %}
+              <button type="button" class="{{ loop.first ? 'is-active' }}" data-cp-dot="{{ loop.index0 }}" aria-label="Go to slide {{ loop.index }}"></button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/process_steps.html.twig" with {pr: t.process} %}
+
+  {# ---------------- BrandsProducts ---------------- #}
+  {% set br = t.brands %}
+  {% set brands = ['Chanel', 'Louis Vuitton', 'Hermès', 'Dior', 'Gucci', 'Prada', 'Celine', 'Saint Laurent', 'Bottega Veneta', 'Miu Miu', 'Loewe', 'Fendi', 'Goyard', 'Balenciaga', 'Rimowa', 'Burberry', 'Valentino', "Tod's", 'Chloé'] %}
+  {% set products = [
+    {key: 'handbags', icon: 'shopping-bag'},
+    {key: 'wallets', sub: 'walletsSub', icon: 'credit-card'},
+    {key: 'watches', icon: 'watch'},
+    {key: 'jewelry', icon: 'badge-check'},
+    {key: 'sunglasses', icon: 'sunglasses'},
+    {key: 'sneakers', icon: 'shoe'},
+    {key: 'apparel', icon: 'apparel'},
+    {key: 'luggage', icon: 'luggage'},
+  ] %}
+  <section class="tl-brands">
+    <div class="tl-container">
+      <div class="tl-brands__grid">
+        <div class="tl-brands__panel">
+          <div class="tl-brands__top">
+            <div class="tl-brands__head">
+              <h3>{{ br.brandsTitle }}</h3>
+              <p>{{ br.brandsSub }}</p>
+            </div>
+            <div class="tl-brands__search">
+              <input type="text" placeholder="{{ br.searchPlaceholder }}" data-brand-search aria-label="{{ br.searchPlaceholder }}">
+              <span>{{ hi.svg('search', 'tl-i4') }}</span>
+            </div>
+            <div class="tl-brands__list" data-brand-list>
+              {% for b in brands %}
+                <a href="{{ path('services') }}?brand={{ b|lower|url_encode }}" class="tl-brands__chip" data-brand="{{ b|lower }}">{{ b }}</a>
+              {% endfor %}
+              <div class="tl-brands__empty" data-brand-empty hidden>{{ br.noBrandsFound }}</div>
+              <div class="tl-brands__chip tl-brands__more" data-brand-more>&amp; MORE</div>
+            </div>
+          </div>
+          <div class="tl-brands__foot">
+            <a href="{{ path('services') }}">{{ br.viewAllBrands }}{{ hi.svg('chevron-right', 'tl-i4') }}</a>
+          </div>
+        </div>
+
+        <div class="tl-brands__panel">
+          <div class="tl-brands__top">
+            <div class="tl-brands__head">
+              <h3>{{ br.productsTitle }}</h3>
+              <p>{{ br.productsSub }}</p>
+            </div>
+            <div class="tl-products">
+              {% for p in products %}
+                <a href="{{ path('services') }}?category={{ p.key }}" class="tl-products__item">
+                  <div class="tl-products__icon">{{ hi.svg(p.icon, 'tl-i8', 1.2) }}</div>
+                  <div class="tl-products__label">
+                    <span class="tl-products__name">{{ br.categories[p.key] }}</span>
+                    {% if p.sub is defined %}<span class="tl-products__sub">{{ br.categories[p.sub] }}</span>{% endif %}
+                  </div>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="tl-brands__foot">
+            <a href="{{ path('services') }}">{{ br.viewAllCategories }}{{ hi.svg('chevron-right', 'tl-i4') }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------------- TrusteeSection (Thai text on both languages, as before) ---------------- #}
+  {% set partners = [
+    {name: 'BUY / SELL STORES', label: 'ร้านรับซื้อ-ขายสินค้าแบรนด์เนม', icon: 'switch'},
+    {name: 'CONSIGNMENT STORES', label: 'ร้านฝากขายสินค้าแบรนด์เนม', icon: 'collection'},
+    {name: 'LUXURY BOUTIQUES', label: 'ตัวแทนจำหน่ายสินค้าหรูหรา', icon: 'globe'},
+    {name: 'AUCTION HOUSES', label: 'บริษัทประมูลสินค้าแบรนด์เนม', icon: 'scale'},
+    {name: 'ONLINE PLATFORMS', label: 'แพลตฟอร์มตลาดออนไลน์', icon: 'desktop'},
+  ] %}
+  <section class="tl-trustee">
+    <div class="tl-container">
+      <div class="tl-trustee__grid">
+        <div class="tl-trustee__ratings">
+          <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="tl-trustee__card">
+            <div class="tl-trustee__stack">
+              <span class="tl-trustee__google">G<span class="c-red">o</span><span class="c-yellow">o</span>g<span class="c-green">l</span>e</span>
+              <div class="tl-trustee__kicker">Google Reviews</div>
+              <div class="tl-trustee__score"><span class="tl-stars c-yellow">★★★★★</span><span>4.9/5</span></div>
+              <p class="tl-trustee__count">จาก 1,200+ รีวิว</p>
+            </div>
+          </a>
+          <a href="https://trustpilot.com" target="_blank" rel="noopener noreferrer" class="tl-trustee__card">
+            <div class="tl-trustee__stack">
+              <span class="tl-trustee__trustpilot">★ Trustpilot</span>
+              <div class="tl-trustee__kicker">Trust Signal</div>
+              <div class="tl-trustee__score"><span class="tl-stars c-emerald">★★★★★</span><span>4.8/5</span></div>
+              <p class="tl-trustee__count">จาก 850+ รีวิว</p>
+            </div>
+          </a>
+          <button type="button" class="tl-trustee__card tl-trustee__video" data-bs-toggle="modal" data-bs-target="#tlVideoModal">
+            <div class="tl-trustee__play">{{ hi.svg('play', 'tl-i5 tl-ml-05') }}</div>
+            <div class="tl-trustee__vtext">
+              <h4>VIDEO REVIEWS</h4>
+              <p>รีวิวจากลูกค้าจริง</p>
+              <span>ดูวิดีโอเพิ่มเติม</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="tl-trustee__partners">
+          <div class="tl-trustee__phead">
+            <h4>OUR PARTNERS</h4>
+            <p>เครือข่ายร้านค้าและพันธมิตรที่เลือกใช้บริการตรวจของสถาบันเรา</p>
+          </div>
+          <div class="tl-trustee__plist">
+            {% for p in partners %}
+              <div class="tl-trustee__pitem">
+                <div class="tl-trustee__picon">{{ hi.svg(p.icon, 'tl-i6', 1.5) }}</div>
+                <div class="tl-trustee__plabel">
+                  <span class="tl-trustee__pname">{{ p.name }}</span>
+                  <span class="tl-trustee__pth">{{ p.label }}</span>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade tl-video-modal" id="tlVideoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="tl-video-modal__head">
+            <h3>TRUST LAB - CUSTOMER VIDEO REVIEW</h3>
+            <button type="button" data-bs-dismiss="modal" aria-label="Close modal">✕ CLOSE</button>
+          </div>
+          <div class="tl-video-modal__frame" data-video-frame data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

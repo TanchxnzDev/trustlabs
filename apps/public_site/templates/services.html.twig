@@ -1,0 +1,87 @@
+{% extends "layouts/public.html.twig" %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'PROFESSIONAL SERVICES & PRICING',
+    title: 'OUR SERVICES & CHARGES',
+    desc: 'ตารางอัตราค่าบริการและฟังก์ชันการตรวจสอบสินค้าแบรนด์เนมประเภทต่างๆ โปร่งใส ตรวจสอบผลได้จริง และคุ้มครองความปลอดภัยให้ทุกธุรกรรมของคุณ',
+  } %}
+
+  {% set packages = [
+    {name: 'PHOTO REVIEW ONLY', label: 'ตรวจจากรูป', price: 'เริ่มต้น ฿500', unit: 'ต่อชิ้นงาน', description: 'เหมาะสำหรับกรณีต้องการทราบผลเบื้องต้นอย่างรวดเร็วจากรูปถ่ายสินค้าที่ส่งมา',
+     features: ['ตรวจสอบเบื้องต้นโดยผู้เชี่ยวชาญผ่านรูปถ่าย', 'ทราบผลการตรวจสอบรวดเร็ว', 'ระบุผล Authentic / Counterfeit / Inconclusive ชัดเจน', 'ต้องถ่ายภาพตามจุดตรวจที่กำหนดอย่างครบถ้วนและคมชัด', 'ไม่สามารถออกใบรับรองและ QR Code ตรวจสอบออนไลน์ได้'],
+     cta: 'จองตรวจจากรูป', href: 'booking', popular: false},
+    {name: 'AUTHENTICATION & CERTIFICATE', label: 'ตรวจสินค้าพร้อมใบรับรอง', price: 'เริ่มต้น ฿1,000', unit: 'ต่อชิ้นงาน', description: 'บริการมาตรฐานสูงสุด ตรวจสินค้าตัวจริงในห้องปฏิบัติการ 100+ จุดตรวจ พร้อมออกใบรับรองยืนยันออนไลน์',
+     features: ['ตรวจสินค้าชิ้นจริงโดยคณะกรรมการผู้เชี่ยวชาญ', 'ตรวจสอบระดับไมโครสโคป วิเคราะห์เส้นใย อะไหล่ และ Date Code', 'ออกเลขรหัส Certificate ID ออนไลน์ของ TRUST LAB', 'เลือกอายุใบรับรองได้ 15 วัน (฿1,000) หรือ 90 วัน (฿3,000)', 'สแกน QR Code ตรวจสอบออนไลน์ได้จริงตลอดอายุใบรับรอง', 'ดาวน์โหลดใบรับรองฉบับเต็ม PDF พร้อมแท็กรับรองของแท้'],
+     cta: 'จองตรวจพร้อมใบรับรอง', href: 'booking', popular: true},
+    {name: 'ENTERPRISE & PARTNERSHIP', label: 'สิทธิพิเศษสำหรับ พาร์ทเนอร์และร้านค้า', price: 'ติดต่อสอบถาม', unit: 'แพ็กเกจเครดิตร้านค้า', description: 'เหมาะสำหรับร้านค้าแบรนด์เนม ร้านรับซื้อ ฝากขาย หรือโรงประมูลชั้นนำ',
+     features: ['อัตราค่าบริการพิเศษแบบหักเครดิตสะสมในบัญชี', 'ระบบหลังบ้านจัดการงานตรวจและประวัติลูกค้าของร้าน', 'ระบบหักยอดเครดิตส่งงานตรวจผ่านเบอร์โทรศัพท์ร้านค้า', 'ช่องทางส่งตรวจพิเศษแบบ Fast Track ด่วนพิเศษ', 'สรุปรายงานประจำเดือนสำหรับออกเอกสารบัญชีได้ง่าย'],
+     cta: 'สมัครโปรแกรมพาร์ทเนอร์', href: 'partner', popular: false},
+  ] %}
+  <section class="tl-pkgs">
+    <div class="tl-container tl-stack-16">
+      <div class="tl-sec-head">
+        <h2 class="tl-sec-title">SELECT A SERVICE PACKAGE</h2>
+        <p>เลือกรูปแบบการส่งตรวจที่เหมาะสมกับจุดประสงค์การใช้สอยและระดับความจำเป็นของคุณ</p>
+      </div>
+      <div class="tl-pkgs__grid">
+        {% for pkg in packages %}
+          <div class="tl-pkg{{ pkg.popular ? ' is-popular' }}">
+            {% if pkg.popular %}<span class="tl-pkg__badge">MOST POPULAR</span>{% endif %}
+            <div class="tl-pkg__top">
+              <div class="tl-pkg__head">
+                <span>{{ pkg.name }}</span>
+                <h3>{{ pkg.label }}</h3>
+              </div>
+              <div class="tl-pkg__price">
+                <span class="tl-pkg__amount">{{ pkg.price }}</span>
+                <span class="tl-pkg__unit">/ {{ pkg.unit }}</span>
+              </div>
+              <p class="tl-pkg__desc">{{ pkg.description }}</p>
+              <hr class="tl-pkg__hr">
+              <ul class="tl-pkg__features">
+                {% for f in pkg.features %}
+                  <li><span class="tl-pkg__tick">✓</span><span>{{ f }}</span></li>
+                {% endfor %}
+              </ul>
+            </div>
+            <div class="tl-pkg__cta"><a href="{{ path(pkg.href) }}">{{ pkg.cta }}</a></div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% set cats = [
+    {name: 'HANDBAGS', description: 'กระเป๋าถือ กระเป๋าสะพาย และคลัตช์หรูหรา'},
+    {name: 'WALLETS & SLG', description: 'กระเป๋าสตางค์ เคสการ์ด และสินค้าหนังชิ้นเล็ก'},
+    {name: 'WATCHES', description: 'นาฬิกาแบรนด์หรู และระบบกลไกกล่องใบครบ'},
+    {name: 'JEWELRY', description: 'เครื่องประดับล้ำค่า ทองคำขาว เพชรพลอย และแสตมป์โลหะ'},
+    {name: 'SUNGLASSES', description: 'แว่นตากันแดด โครงเหล็ก และฟอนต์ขาแว่น'},
+    {name: 'SNEAKERS', description: 'รองเท้าสนีกเกอร์ลิมิเต็ด ด้ายเย็บ และแผ่นพื้นกันกระแทก'},
+    {name: 'APPAREL', description: 'เสื้อผ้าแจ็คเก็ต เครื่องแต่งกาย และป้ายคอเสื้อ'},
+    {name: 'LUGGAGE', description: 'กระเป๋าเดินทางล้อลาก ตัวล็อกสลัก และโครงกระเป๋า'},
+  ] %}
+  <section class="tl-cats">
+    <div class="tl-container tl-stack-12">
+      <div class="tl-sec-head tl-sec-head--tight">
+        <h2 class="tl-sec-title">ITEMS WE CAN AUTHENTICATE</h2>
+        <p class="tl-sec-head__plain">ขอบเขตหมวดหมู่สินค้าแบรนด์เนมหรูที่สถาบันรองรับการทำงานในปัจจุบัน</p>
+      </div>
+      <div class="tl-cats__grid">
+        {% for c in cats %}
+          <div class="tl-cats__card">
+            <span>{{ c.name }}</span>
+            <p>{{ c.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

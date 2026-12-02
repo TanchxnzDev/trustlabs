@@ -1,0 +1,34 @@
+{% extends "layouts/public.html.twig" %}
+{# Frequently asked questions (new page). The same items feed the FAQPage structured data. #}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'FREQUENTLY ASKED QUESTIONS',
+    title: 'FAQ',
+    desc: lang == 'en'
+      ? 'Answers about luxury authentication at TRUST LAB THAILAND: what we inspect, prices, certificates, online verification, results and how to book.'
+      : 'คำตอบเรื่องการตรวจสอบสินค้าแบรนด์เนมกับ TRUST LAB THAILAND: ตรวจอะไรได้บ้าง ราคา ใบรับรอง การตรวจสอบออนไลน์ ผลตรวจ และการจองคิว',
+  } %}
+
+  <section class="tl-faq">
+    <div class="tl-container">
+      {% for item in faq %}
+        <article class="tl-faq__item" id="q{{ loop.index }}">
+          <h2>{{ item.q }}</h2>
+          <p>{{ item.a }}</p>
+        </article>
+      {% endfor %}
+      <p class="tl-faq__more">
+        <a href="{{ path('booking') }}">{{ lang == 'en' ? 'Book an inspection' : 'จองคิวตรวจสอบ' }}</a>
+        <a href="{{ path('verify') }}">{{ lang == 'en' ? 'Verify a certificate' : 'ตรวจสอบใบรับรอง' }}</a>
+        <a href="{{ path('contact') }}">{{ lang == 'en' ? 'Contact us' : 'ติดต่อเรา' }}</a>
+      </p>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

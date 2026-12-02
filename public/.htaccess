@@ -1,0 +1,33 @@
+Options -Indexes
+RewriteEngine On
+# Also answer llm.txt / llm-full.txt (the standard names are llms.txt / llms-full.txt).
+RewriteRule ^llm\.txt$ llms.txt [L]
+RewriteRule ^llm-full\.txt$ llms-full.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+# Core Web Vitals: compress text responses (pages, CSS, JS, JSON, SVG, llms.txt).
+# LiteSpeed (Hostinger) and Apache both read these; without the module the block is skipped.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>
+
+AddType image/webp .webp
+AddCharset utf-8 .txt .xml
+AddType application/manifest+json .webmanifest
+
+# Browser cache for files that rarely change (pages themselves are not cached).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

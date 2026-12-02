@@ -1,0 +1,17 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/login/line-callback/page.tsx: finish the LINE login (static/js/line_callback.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/member.css') }}"><meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="tl-lc">
+  <div class="tl-lc__card" id="tl-lc" data-staff-url="{{ path('authenzs/administator/walk-in') }}">
+    <div class="tl-lc__brand">TRUST LAB <span>THAILAND</span></div>
+    <div class="tl-lc__load" data-load><span></span><p>กำลังเชื่อมโยงบัญชี LINE ของคุณ...</p></div>
+    <div class="tl-lc__err" data-err hidden><div>⚠️ <span></span></div><a href="{{ path('login') }}">กลับหน้าเข้าสู่ระบบ</a></div>
+    <p class="tl-lc__ok" data-ok hidden>เข้าสู่ระบบสำเร็จ! กำลังนำทาง...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/line_callback.js') }}"></script>{% endblock %}

@@ -1,0 +1,7 @@
+# XAMPP fallback: serve the app when the project folder itself is the web path.
+# Production should point the document root at /public instead.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(\.env|composer\.(json|lock)|manage\.php|storage/|vendor/|core/|apps/|config/|templates/|resources/|tests/|tools/) - [F,L]
+RewriteRule ^$ public/ [L]
+RewriteRule ^(?!public/)(.*)$ public/$1 [L]

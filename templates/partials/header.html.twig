@@ -1,0 +1,53 @@
+{# Old components/public/Header.tsx #}
+{% import "partials/heroicons.html.twig" as hi %}
+{% set t = i18n_layout.nav %}
+{% set navs = [
+  {key: 'home', href: '/'},
+  {key: 'about', href: '/about'},
+  {key: 'services', href: '/services'},
+  {key: 'authProcess', href: '/authentication-process'},
+  {key: 'certVerify', href: '/verify'},
+  {key: 'partner', href: '/partner'},
+  {key: 'contact', href: '/contact'},
+] %}
+{% if user and user.role == 'customer' %}
+  {% set navs = navs|merge([{key: 'memberPortal', href: '/member'}]) %}
+{% else %}
+  {% set navs = navs|merge([{key: 'login', href: '/member/login'}]) %}
+{% endif %}
+<header class="tl-header">
+  <div class="tl-container">
+    <div class="tl-header__bar">
+      <a href="{{ path('') }}" class="tl-header__logo">
+        {{ picture('logo trust lab.png', {alt: 'TRUST LAB THAILAND Logo', width: 150, height: 45}, '150px') }}
+      </a>
+
+      <nav class="tl-header__nav">
+        {% for item in navs %}
+          <a href="{{ path(item.href|trim('/', 'left')) }}" class="tl-header__link{{ request.path == item.href ? ' is-active' }}">{{ t[item.key] }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="tl-header__actions">
+        <a href="{{ path('booking') }}" class="tl-header__book">{{ t.bookAuth }}</a>
+        <select class="tl-header__lang" data-lang-select aria-label="Language">
+          <option value="th"{{ lang == 'th' ? ' selected' }}>TH</option>
+          <option value="en"{{ lang == 'en' ? ' selected' }}>EN</option>
+        </select>
+        <button type="button" class="tl-header__burger" data-menu-toggle aria-label="Toggle menu" aria-expanded="false">
+          <span class="tl-burger-open">{{ hi.svg('menu', 'tl-i6') }}</span>
+          <span class="tl-burger-close">{{ hi.svg('close', 'tl-i6') }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tl-header__mobile" data-mobile-menu hidden>
+      <nav>
+        {% for item in navs %}
+          <a href="{{ path(item.href|trim('/', 'left')) }}">{{ t[item.key] }}</a>
+        {% endfor %}
+        <a href="{{ path('booking') }}" class="tl-header__mobile-book">{{ t.bookAuth }}</a>
+      </nav>
+    </div>
+  </div>
+</header>

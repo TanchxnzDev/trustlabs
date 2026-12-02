@@ -1,0 +1,47 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/trustlabcam/* (CamToastProvider frame + login / jobs / [jobId] pages), drawn by static/js/labcam.js. #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/labcam.css') }}"><meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<div class="tl-cam">
+  <div class="tl-cam__frame">
+    <div id="tl-cam" style="display:contents"
+         data-page="{{ page }}"
+         data-sprite="{{ static('icons/sprite.svg') }}"
+         data-jobs-url="{{ path('trustlabcam/jobs') }}"
+         data-job-base="{{ path('trustlabcam/jobs') }}"
+         data-booking-id="{{ booking_id ?? '' }}"
+         data-staff="{{ request.user ? (request.user.full_name ?: (request.user.username ?: 'พนักงาน')) : '' }}">
+      {% if page == 'login' %}
+        <div class="tl-cl">
+          <div class="tl-cl__glow"></div>
+          <div class="tl-cl__in">
+            <div class="tl-cl__brand">
+              <div class="tl-cl__logo">{{ icon('shield', '', 32) }}</div>
+              <div><h1>TrustLab <span>Cam</span></h1><p>ระบบกล้องตรวจสอบหน้าร้าน</p></div>
+            </div>
+            <form class="tl-cl__form" novalidate>
+              <div class="tl-cl__field">
+                <label for="cam-user">รหัสพนักงาน</label>
+                <div class="tl-cl__wrap"><span>{{ icon('user', '', 16) }}</span><input id="cam-user" type="text" name="username" placeholder="กรอกรหัสพนักงาน" autocomplete="username"></div>
+              </div>
+              <div class="tl-cl__field">
+                <label for="cam-pass">รหัสผ่าน</label>
+                <div class="tl-cl__wrap"><span>{{ icon('lock', '', 16) }}</span><input id="cam-pass" type="password" name="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div>
+              </div>
+              <button type="submit" class="tl-cl__go"><span>เข้าสู่ระบบ</span>{{ icon('arrow-right', '', 16) }}</button>
+            </form>
+            <p class="tl-cl__ver">TrustLab Laboratory System v1.0</p>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<form id="tl-cam-logout" method="post" action="{{ path('logout') }}" hidden>
+  {{ csrf_field() }}<input type="hidden" name="next" value="{{ path('trustlabcam') }}">
+</form>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/labcam.js') }}"></script>{% endblock %}

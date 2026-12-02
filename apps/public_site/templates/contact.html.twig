@@ -1,0 +1,71 @@
+{% extends "layouts/public.html.twig" %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'GET IN TOUCH',
+    title: 'CONTACT US',
+    desc: 'ติดต่อสอบถามเกี่ยวกับการส่งตรวจแบรนด์เนม การเช็คสถานะใบเซอร์ หรือขอเข้าพบคณะผู้เชี่ยวชาญเพื่อขอคำปรึกษาปัญหาแบรนด์เนมของคุณ',
+  } %}
+
+  {% set info = [
+    {label: 'ADDRESS', title: 'สำนักงานใหญ่ TRUST LAB THAILAND', detail: 'เลขที่ 123 อาคารลักชัวรีเพลส ชั้น 4 ถนนวิทยุ แขวงลุมพินี เขตปทุมวัน กรุงเทพมหานคร 10330', icon: 'location'},
+    {label: 'PHONE', title: 'ฝ่ายบริการลูกค้าสัมพันธ์', detail: '+66 (0) 2 123 4567 หรือ +66 (0) 89 123 4567', icon: 'phone'},
+    {label: 'ONLINE CHAT & Hours', title: 'LINE & เวลาเปิดทำการ', detail: 'LINE: @trustlab (มี @ ข้างหน้า) | เปิดทำการทุกวัน: 09:00 น. - 18:00 น. (ไม่เว้นวันหยุดนักขัตฤกษ์)', icon: 'chat'},
+  ] %}
+  {% import "partials/heroicons.html.twig" as hi %}
+  <section class="tl-inq">
+    <div class="tl-container">
+      <div class="tl-inq__grid tl-inq__grid--5-7">
+        <div class="tl-inq__left tl-inq__left--10">
+          <div class="tl-inq__intro">
+            <h2 class="tl-sec-title">OUR OFFICES</h2>
+            <p>คุณสามารถเดินทางเข้ามาใช้บริการ ตรวจสอบ และจองสล็อตล่วงหน้า หรือจัดส่งทางพัสดุมาตามที่อยู่นี้</p>
+          </div>
+          <div class="tl-inq__items">
+            {% for i in info %}
+              <div class="tl-inq__item tl-inq__item--line">
+                <div class="tl-inq__ico">{{ hi.svg(i.icon, 'tl-i5', 1.5) }}</div>
+                <div class="tl-inq__txt">
+                  <span>{{ i.label }}</span>
+                  <h3 class="tl-inq__h3-sm">{{ i.title }}</h3>
+                  <p>{{ i.detail }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="tl-form-card">
+          <div class="tl-form-card__head">
+            <h3>SEND US A MESSAGE</h3>
+            <p>ส่งคำถามหรือข้อกังวลใจเกี่ยวกับบริการของคุณ เจ้าหน้าที่ยินดีให้คำปรึกษาอย่างสุภาพ</p>
+          </div>
+          <form class="tl-form" data-public-form="{{ path('api/public/contacts') }}" data-loading="กำลังส่งข้อมูล..." novalidate>
+            <div class="tl-form__row">
+              <div class="tl-form__field"><label for="c-name">ชื่อ-นามสกุลของคุณ</label><input id="c-name" name="name" type="text" required placeholder="เช่น สมชาย ใจดี"></div>
+              <div class="tl-form__field"><label for="c-email">อีเมลติดต่อ</label><input id="c-email" name="email" type="email" required placeholder="เช่น email@example.com"></div>
+            </div>
+            <div class="tl-form__row">
+              <div class="tl-form__field"><label for="c-phone">เบอร์โทรศัพท์</label><input id="c-phone" name="phone" type="tel" required placeholder="เช่น 0891234567"></div>
+              <div class="tl-form__field"><label for="c-subject">หัวข้อข้อความ</label><input id="c-subject" name="subject" type="text" required placeholder="เช่น สอบถามค่าส่งตรวจนาฬิกา"></div>
+            </div>
+            <div class="tl-form__field"><label for="c-message">ข้อความ / คำอธิบาย</label><textarea id="c-message" name="message" rows="5" required placeholder="พิมพ์รายละเอียดข้อซักถามที่คุณต้องการส่งติดต่อทีมงานที่นี่..."></textarea></div>
+            <div class="tl-form__success" data-form-success hidden>✓ ข้อความได้รับการส่งเรียบร้อยแล้ว! เจ้าหน้าที่จะติดต่อกลับหาคุณภายใน 24 ชั่วโมง</div>
+            <div class="tl-form__error" data-form-error hidden></div>
+            <button type="submit" class="tl-form__submit">ส่งข้อความติดต่อ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.760205886364!2d100.54145451525048!3d13.738982490355799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29ed87850a501%3A0xe543e49e29a3a93e!2sWireless%20Rd%2C%20Bangkok!5e0!3m2!1sen!2sth!4v1625624738590!5m2!1sen!2sth" loading="lazy" title="Trust Lab Thailand Google Map Location" allowfullscreen></iframe>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

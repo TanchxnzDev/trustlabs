@@ -1,0 +1,19 @@
+{% extends "layouts/public.html.twig" %}
+{# The old /terms page has no header or footer. #}
+{% block content %}
+<main class="tl-terms">
+  <header>
+    <h1>เงื่อนไขและข้อตกลงการให้บริการ</h1>
+    <p>Terms and Conditions of Service</p>
+  </header>
+  <section lang="en">
+    <h2>IMPORTANT NOTICE</h2>
+    <ul>{% for text in notice_en %}<li>{{ text }}</li>{% endfor %}</ul>
+  </section>
+  <hr>
+  <section lang="th">
+    <h2>ข้อความสำคัญ</h2>
+    <ul>{% for text in notice_th %}<li>{{ text }}</li>{% endfor %}</ul>
+  </section>
+</main>
+{% endblock %}

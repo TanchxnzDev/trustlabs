@@ -1,0 +1,30 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/(public)/booking/result/page.tsx: the signed receipt link. No header or footer, as before. #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/booking.css') }}"><meta name="robots" content="noindex">{% endblock %}
+
+{% set label = {
+  pending: 'รอดำเนินการ', confirmed: 'ยืนยันแล้ว', completed: 'ตรวจเสร็จ', cancelled: 'ยกเลิก', unpaid: 'รอชำระ', paid: 'ชำระแล้ว',
+  pending_review: 'รอตรวจสลิป', rejected: 'หลักฐานไม่ผ่าน กรุณาติดต่อเจ้าหน้าที่', pending_return: 'รอส่งคืน', ready_to_ship: 'เตรียมส่ง',
+  shipped: 'ส่งคืนแล้ว', delivered: 'รับคืนแล้ว', not_applicable: 'มารับเอง'
+} %}
+
+{% block content %}
+<main class="tl-rc tl-bk-page">
+  <p class="tl-rc__brand">TRUST LAB</p>
+  <h1>ติดตามรายการและผลตรวจ</h1>
+  {% if error %}<p role="alert" class="tl-rc__err">{{ error }}</p>{% endif %}
+  {% if receipt %}
+    <p>รายการ #{{ receipt.booking_id }} · {{ receipt.total }} บาท</p>
+    <p>สถานะงาน: {{ label[receipt.status] ?? receipt.status }}</p>
+    <p>ชำระเงิน: {{ label[receipt.payment_status] ?? receipt.payment_status }}</p>
+    <p class="tl-rc__result">ผลตรวจ: {{ receipt.result == 'authentic' ? 'แท้' : (receipt.result == 'fake' ? 'ปลอม' : 'รอผลตรวจ') }}</p>
+    {% if receipt.service_package == 'photo_review' %}
+      <p class="tl-rc__muted">Photo Review ไม่มีใบรับรองและเลขค้นหาใบรับรอง</p>
+    {% elseif receipt.shipping_status %}
+      <p>รับคืน: {{ label[receipt.shipping_status] ?? '' }}</p>
+    {% endif %}
+  {% endif %}
+  <p class="tl-rc__fine">เก็บลิงก์นี้ไว้เป็นส่วนตัวและโหลดหน้าใหม่เพื่อตรวจสถานะล่าสุด</p>
+</main>
+{% endblock %}

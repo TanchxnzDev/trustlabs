@@ -1,0 +1,74 @@
+{% extends "layouts/public.html.twig" %}
+{% import "partials/heroicons.html.twig" as hi %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'SCIENTIFIC AUTHENTICATION',
+    title: 'AUTHENTICATION PROCESS',
+    desc: 'กระบวนการและเทคโนโลยีที่ใช้ตรวจสอบสินค้าแบรนด์เนมหรูหรา ควบคุมโดยผู้เชี่ยวชาญร่วมกับปัญญาประดิษฐ์ (AI) เพื่อความถูกต้องแม่นยำ 100%',
+  } %}
+
+  {% include "partials/process_steps.html.twig" with {pr: t.process} %}
+
+  <section class="tl-values">
+    <div class="tl-container tl-stack-16">
+      <div class="tl-sec-head">
+        <h2 class="tl-sec-title">100+ MICROSCOPIC CHECKPOINTS</h2>
+        <p>ส่องเจาะลึก 5 หมวดหมู่หลักของรายละเอียดตัวสินค้าอย่างเข้มงวดที่สุดในทุกขั้นตอน</p>
+      </div>
+      <div class="tl-checks">
+        <div class="tl-checks__box">
+          <h3>1. MATERIAL &amp; STITCHING (หนังและรอยเย็บ)</h3>
+          <ul>
+            <li>• <strong>การวิเคราะห์โครงสร้างเส้นใยหนัง</strong>: ตรวจสอบความอ่อนนุ่ม ความตึง และกลิ่นหนังเฉพาะตัวของผู้ผลิตแต่ละแบรนด์</li>
+            <li>• <strong>ฝีเข็มและด้ายเย็บ</strong>: ตรวจสอบมุมการแทงเข็ม ความถี่ในการเย็บด้าย (Stitch count per inch) และสีของด้ายเย็บในแต่ละรุ่นปี</li>
+            <li>• <strong>ขอบสีและน้ำยาขอบหนัง</strong>: เช็คความสมดุลและความเรียบร้อยในการลงสีขอบของกระเป๋า</li>
+          </ul>
+        </div>
+        <div class="tl-checks__box">
+          <h3>2. HARDWARE &amp; ENGRAVING (ฮาร์ดแวร์และการสลักลาย)</h3>
+          <ul>
+            <li>• <strong>ฟอนต์การสลักตราแบรนด์</strong>: ตรวจเช็คความลึก ความกว้าง และแบบฟอนต์อักษรของการปั๊มทองเหลือง อลูมิเนียม หรือสแตนเลส</li>
+            <li>• <strong>น้ำหนักฮาร์ดแวร์โลหะ</strong>: ชั่งน้ำหนักฮาร์ดแวร์แต่ละชิ้นด้วยตาชั่งดิจิทัลจุดทศนิยม 2 ตำแหน่งเทียบข้อมูลสเปกโรงงาน</li>
+            <li>• <strong>ความเรียบและรอยเกลียวซิป</strong>: ตรวจสอบรอยปั๊มโลโก้ที่หัวซิปและฟันซิปของแบรนด์ชั้นนำ (เช่น YKK, riri, Lampo)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% set tools = [
+    {name: 'DIGITAL STEREO MICROSCOPE', label: 'กล้องจุลทรรศน์สเตอริโอดิจิทัล', icon: 'eye', description: 'ขยายรายละเอียดรูข็ม สภาพเส้นใยหนัง และคราบกาวรอยต่อได้สูงถึง 1000 เท่า ทำให้จับผิดฝีเข็มของปลอมได้ทันที'},
+    {name: 'ULTRAVIOLET LIGHT SCANNER', label: 'เครื่องสแกนแสงอัลตราไวโอเลต', icon: 'light-bulb', description: 'ตรวจสอบสารเรืองแสงและรอยพิมพ์เคมีพิเศษบนการ์ดแฮงแท็ก รวมถึงตราแสตมป์หมึกสะท้อนแสงเฉพาะจุดที่ไม่เห็นในแสงธรรมชาติ'},
+    {name: 'NFC & RFID SIGNAL ANALYSER', label: 'เครื่องวิเคราะห์สัญญาณคลื่นวิทยุชิป', icon: 'finger-print', description: 'อ่านข้อมูลจากแผ่นชิปที่ฝังภายในกระเป๋าแบรนด์เนมรุ่นใหม่ๆ (เช่น Chanel / LV รุ่นปีล่าสุด) เพื่อเทียบกับชุดความรหัสลับจากฐานข้อมูลผู้ผลิต'},
+  ] %}
+  <section class="tl-tools">
+    <div class="tl-container tl-stack-16">
+      <div class="tl-sec-head">
+        <h2 class="tl-sec-title">LABORATORY TECHNOLOGY &amp; EQUIPMENT</h2>
+        <p class="tl-sec-head__plain">เครื่องมือวิทยาศาสตร์ในห้องปฏิบัติการตรวจของเราที่มีความแม่นยำสูง</p>
+      </div>
+      <div class="tl-tools__grid">
+        {% for tool in tools %}
+          <div class="tl-tools__card">
+            <div class="tl-tools__icon">{{ hi.svg(tool.icon, 'tl-i8', 1.5) }}</div>
+            <div class="tl-tools__text">
+              <span>{{ tool.name }}</span>
+              <h3>{{ tool.label }}</h3>
+              <p>{{ tool.description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="tl-tools__cta">
+        <a href="{{ path('booking') }}">ทำรายการส่งสินค้าตรวจ</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

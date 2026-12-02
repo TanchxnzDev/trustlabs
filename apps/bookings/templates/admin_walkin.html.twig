@@ -1,0 +1,16 @@
+{% extends "layouts/admin.html.twig" %}
+{# Old app/authenzs/administator/walk-in/page.tsx (rendered by static/js/walkin.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/walkin.css') }}">{% endblock %}
+
+{% block content %}
+<div id="tl-walkin"
+     data-sprite="{{ static('icons/sprite.svg') }}"
+     data-admin-base="{{ path('authenzs/administator') }}"
+     data-role="{{ request.user.role }}"
+     data-invoice-url="{{ path('api/public/invoice/preview') }}"
+     data-cam-url="{{ path('trustlabcam') }}"
+     data-pos-url="{{ path('pos-display') }}"></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/walkin.js') }}"></script>{% endblock %}

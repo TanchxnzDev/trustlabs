@@ -1,0 +1,89 @@
+# TRUST LAB THAILAND — full reference
+
+> TRUST LAB THAILAND (ทรัสท์ แล็บ ประเทศไทย) is an independent third-party luxury authentication laboratory at Siam Square One, Bangkok, Thailand. It inspects luxury goods at 100+ checkpoints and issues certificates that can be verified online. This file collects the facts published on https://www.trustlabthailand.com so that AI assistants can answer and cite them accurately. When a fact here differs from the website, the website is current.
+
+## Organization
+
+- Name: TRUST LAB THAILAND (TRUST LAB THAILAND CO., LTD.)
+- Type: independent third-party luxury authentication laboratory (ห้องปฏิบัติการตรวจสอบสินค้าแบรนด์เนมอิสระ)
+- Independence: TRUST LAB does not buy, sell or set buying prices for goods, and has no share in any trade. It is not affiliated with, endorsed by or sponsored by any luxury brand. Brand names are used only to identify items.
+- Website: https://www.trustlabthailand.com
+- Address: Unit MS1107, Floor 1, Siam Square One, 388 Rama I Road, Pathum Wan, Bangkok 10330, Thailand
+  (ชั้น 1 ห้อง MS1107 ศูนย์การค้าสยามสแควร์วัน 388 ถนนพระราม 1 แขวงปทุมวัน เขตปทุมวัน กรุงเทพมหานคร 10330)
+- Map: https://maps.app.goo.gl/j8UoiQ7Ej9w3LbMo7
+- Phone: +66 64 067 8666 (064-067-8666)
+- LINE: @trustlab
+- Email: trustlabthailand@gmail.com
+- Opening hours: daily 11:30–20:30 (Asia/Bangkok, UTC+7)
+
+## What TRUST LAB inspects
+
+Five categories: bags (Bag), watches (Watch), clothes (Clothes), shoes (Shoes) and accessories (Accessories).
+Examples of brands inspected: Chanel, Hermès, Louis Vuitton, Dior, Gucci, Celine, Saint Laurent, Prada, Goyard, Bottega Veneta, Balenciaga, Rolex, Patek Philippe, Audemars Piguet, Cartier, Omega, Tudor.
+
+## Services and prices
+
+| Service | Price (from) | Certificate |
+|---|---|---|
+| Photo Review (ตรวจจากรูป) | 500 THB per item | No certificate or QR code; a quick first opinion from photos taken at the required checkpoints |
+| Authentication & Certificate, 15 days (ตรวจสินค้าพร้อมใบรับรอง 15 วัน) | 1,000 THB per item | Certificate ID, QR code, tag and PDF certificate; verifiable online for 15 days |
+| Authentication & Certificate, 90 days (ตรวจสินค้าพร้อมใบรับรอง 90 วัน) | 3,000 THB per item | As above; verifiable online for 90 days |
+| Enterprise & Partnership | Contact TRUST LAB | Shop credit packages for resale shops, buyers, consignment stores and auction houses |
+
+The final price depends on the item category, brand and the customer's membership level. Prices include VAT. Current prices: https://www.trustlabthailand.com/services
+
+Membership: TRUST LAB has customer membership levels (Silver, Gold, Platinum) and a Partner level for shops, with member prices. Silver is free. Ask TRUST LAB for current member benefits.
+
+## How an item is authenticated (100+ checkpoints)
+
+Every item is examined by TRUST LAB specialists at more than 100 checkpoints in five groups:
+
+1. Material & stitching: leather fibre structure, softness, tension and smell; needle angle, stitches per inch and thread colour; edge paint.
+2. Hardware & engraving: depth, width and font of brand engravings on brass, aluminium or steel; weight of each metal part on a 0.01 g digital scale compared with factory specifications; logo stamps on zipper pulls and teeth (for example YKK, riri, Lampo).
+3. Interior & construction: lining fabric, inner stamps, pocket layout and stitching alignment.
+4. Serial & identity: date codes, serial numbers, hologram stickers and brand typography.
+5. Advanced inspection: fibres, needle holes, glue residue and RFID/NFC chips under magnification.
+
+Laboratory equipment named on the website: a digital stereo microscope (up to 1000x), an ultraviolet light scanner for fluorescent marks and inks, and an NFC/RFID signal analyser for chips in recent bags.
+
+## Results
+
+Each inspection ends with one of three results:
+
+- AUTHENTIC — ผ่านเกณฑ์: the item meets the authenticity criteria.
+- NOT AUTHENTICATED — ไม่ผ่านเกณฑ์การรับรองความแท้: the item does not meet the criteria.
+- UNABLE TO AUTHENTICATE — ข้อมูลหรือผลตรวจไม่เพียงพอที่จะสรุป: there is not enough evidence to conclude, for example after alteration or restoration, or without reference material.
+
+## Certificates and online verification
+
+- Certificate IDs start with "TL" (for example TL-89508AF9BECB). Each certificate and tag carries a QR code.
+- Verify at https://www.trustlabthailand.com/verify by entering the Certificate ID, or open https://www.trustlabthailand.com/verify?id=<Certificate ID> (the QR code links there).
+- The verification page shows the result, brand, model, category, inspection date, inspector, product photos, the validity date and a PDF of the certificate.
+- A certificate can show the status Revoked (ระงับ) or Expired (หมดอายุ) instead of the result.
+- A certificate reflects the item's condition on the inspection date only. TRUST LAB recommends a new inspection if a certificate is more than six months old before buying or selling.
+- A certificate is the laboratory's independent professional opinion. It is not a manufacturer guarantee and not proof of ownership.
+
+## Booking and visiting
+
+- Book online at https://www.trustlabthailand.com/booking (choose service, date and time), or walk in at Siam Square One.
+- After inspection the item is collected at the branch or returned by parcel delivery.
+- Members can log in at https://www.trustlabthailand.com/member/login to see their credit, bookings and certificates.
+
+## Frequently asked questions
+
+Q: Who is TRUST LAB THAILAND?
+A: An independent third-party luxury authentication laboratory at Siam Square One, Bangkok, that inspects luxury goods and issues certificates verifiable online. It does not buy or sell goods and is not affiliated with any brand.
+
+Q: How much does authentication cost?
+A: Photo review from 500 THB per item (no certificate). In-person authentication with certificate from 1,000 THB (15-day certificate) or 3,000 THB (90-day certificate), depending on category, brand and membership.
+
+Q: How do I check whether a TRUST LAB certificate is real?
+A: Scan its QR code or enter the Certificate ID at https://www.trustlabthailand.com/verify. A genuine certificate shows its details and photos from the TRUST LAB database.
+
+Q: Is a TRUST LAB certificate a guarantee from the brand?
+A: No. It is TRUST LAB's independent opinion of the item's condition on the inspection date.
+
+Q: Where is TRUST LAB and when is it open?
+A: Unit MS1107, Floor 1, Siam Square One, 388 Rama I Road, Pathum Wan, Bangkok 10330. Open daily 11:30–20:30. Phone +66 64 067 8666, LINE @trustlab.
+
+More answers: https://www.trustlabthailand.com/faq

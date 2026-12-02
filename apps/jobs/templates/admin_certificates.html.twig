@@ -1,0 +1,12 @@
+{% extends "layouts/admin.html.twig" %}
+{# Old app/authenzs/administator/auth/certificates/page.tsx (drawn by static/js/certificates.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/adminpages.css') }}"><link rel="stylesheet" href="{{ static('css/certs.css') }}">{% endblock %}
+
+{% block content %}
+<div id="tl-ct"
+     data-sprite="{{ static('icons/sprite.svg') }}"
+     data-logo="{{ path('logo-trust-lab.png') }}"></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/certificates.js') }}"></script>{% endblock %}

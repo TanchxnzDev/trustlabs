@@ -1,0 +1,11 @@
+/vendor/
+.env
+/storage/cache/*
+/storage/logs/*
+/storage/sessions/*
+/storage/media/*
+!/storage/**/.gitkeep
+/bootstrap-5.3.8-dist/
+.phpunit.cache/
+.DS_Store
+Thumbs.db

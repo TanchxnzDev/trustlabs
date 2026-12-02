@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="base-path" content="{{ path('') }}">
+  <title>{% block title %}TRUST LAB THAILAND | Professional Luxury Authentication Laboratory{% endblock %}</title>
+  <link rel="icon" href="{{ path('favicon.ico') }}">
+  <link rel="manifest" href="{{ path('manifest.json') }}">
+  <link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ static('css/theme.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block body %}{% endblock %}
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="tl-toasts">
+    {% for m in messages() %}
+      <div class="toast tl-toast tl-toast-{{ m.level }}" role="status" data-autoshow="1">
+        <div class="toast-body">{{ m.message }}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <script src="{{ static('bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ static('js/core.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends "layouts/public.html.twig" %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  {% include "partials/page_hero.html.twig" with {
+    eyebrow: 'GROW YOUR BUSINESS WITH US',
+    title: 'PARTNER PROGRAM',
+    desc: 'เพิ่มความเชื่อถือและสร้างยอดขายให้ธุรกิจจำหน่ายสินค้าแบรนด์เนมของคุณ ด้วยตราสัญลักษณ์การรับรองและเกณฑ์การตรวจระดับสากลจาก TRUST LAB',
+  } %}
+
+  {% set benefits = [
+    {title: 'FAST TRACK AUTHENTICATION', label: 'บริการด่วนพิเศษสำหรับหน้าร้าน', icon: 'lightning', description: 'ลดระยะเวลารอคอย ทราบผลการตรวจสอบระดับความถูกต้อง 100% ภายใน 3-6 ชั่วโมง ช่วยให้ปิดดีลหน้าร้านรับซื้อ-ขายสินค้าแบรนด์เนมได้ทันที'},
+    {title: 'DISCOUNTED CREDIT RATE', label: 'อัตราค่าส่งตรวจพิเศษแบบสะสมคะแนน', icon: 'currency', description: 'ประหยัดต้นทุนค่าส่งตรวจสูงสุด 30% ด้วยระบบสมาชิกหักยอดเครดิตสะสมในระบบ ยิ่งส่งตรวจบ่อยยิ่งได้เรตส่วนลดที่สูงขึ้นตามระดับ Tier'},
+    {title: 'STORE DASHBOARD ACCESS', label: 'แดชบอร์ดจัดการงานตรวจของร้านค้า', icon: 'view-grid', description: 'แดชบอร์ดเฉพาะร้านค้าของคุณเพื่อตรวจสอบรหัสคิว, ค้นหาใบเซอร์ย้อนหลัง และส่งใบเซอร์ออนไลน์ให้แก่ลูกค้าผู้เช่าซื้อของคุณได้อย่างโปร่งใส'},
+  ] %}
+  {% import "partials/heroicons.html.twig" as hi %}
+  <section class="tl-inq">
+    <div class="tl-container">
+      <div class="tl-inq__grid tl-inq__grid--6-6">
+        <div class="tl-inq__left tl-inq__left--12">
+          <div class="tl-inq__intro">
+            <h2 class="tl-sec-title">WHY JOIN TRUST LAB?</h2>
+            <p>สิทธิพิเศษมากมายสำหรับร้านค้าสมาชิกแบรนด์เนมและโรงประมูลสินค้าลักชัวรีชั้นนำ</p>
+          </div>
+          <div class="tl-inq__items">
+            {% for b in benefits %}
+              <div class="tl-inq__item tl-inq__item--box">
+                <div class="tl-inq__ibox">{{ hi.svg(b.icon, 'tl-i6', 1.5) }}</div>
+                <div class="tl-inq__txt">
+                  <span>{{ b.title }}</span>
+                  <h3 class="tl-inq__h3-md">{{ b.label }}</h3>
+                  <p>{{ b.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="tl-form-card">
+          <div class="tl-form-card__head">
+            <h3>BUSINESS ENQUIRY FORM</h3>
+            <p>กรอกรายละเอียดข้อมูลติดต่อเพื่อให้เจ้าหน้าที่พาร์ทเนอร์ชิปติดต่อกลับเสนอแพ็กเกจ</p>
+          </div>
+          <form class="tl-form" data-public-form="{{ path('api/public/partners') }}" data-loading="กำลังส่งข้อมูล..." novalidate>
+            <div class="tl-form__row">
+              <div class="tl-form__field"><label for="p-contact">ชื่อผู้ติดต่อ</label><input id="p-contact" name="contact_name" type="text" required placeholder="เช่น สมชาย ใจดี"></div>
+              <div class="tl-form__field"><label for="p-business">ชื่อธุรกิจ / ร้านค้า</label><input id="p-business" name="business_name" type="text" required placeholder="เช่น Luxury Brandname Store"></div>
+            </div>
+            <div class="tl-form__row">
+              <div class="tl-form__field"><label for="p-phone">เบอร์โทรศัพท์ติดต่อ</label><input id="p-phone" name="phone" type="tel" required placeholder="เช่น 0891234567"></div>
+              <div class="tl-form__field"><label for="p-email">อีเมล</label><input id="p-email" name="email" type="email" required placeholder="เช่น brand@example.com"></div>
+            </div>
+            <div class="tl-form__field"><label for="p-website">ลิงก์เว็บไซต์ / เพจร้านค้า</label><input id="p-website" name="website" type="url" placeholder="เช่น https://facebook.com/mybrandstore"></div>
+            <div class="tl-form__field"><label for="p-message">รายละเอียดข้อซักถามเพิ่มเติม</label><textarea id="p-message" name="message" rows="4" placeholder="ระบุความประสงค์ของคุณ เช่น ต้องการสมัครแพ็กเกจเครดิตส่งตรวจ 50 ชิ้นต่อเดือน..."></textarea></div>
+            <div class="tl-form__success" data-form-success hidden>✓ ขอบคุณสำหรับความสนใจ! เจ้าหน้าที่ฝ่ายพาร์ทเนอร์จะติดต่อกลับหาคุณภายใน 24 ชั่วโมง</div>
+            <div class="tl-form__error" data-form-error hidden></div>
+            <button type="submit" class="tl-form__submit">ส่งใบสมัครติดต่อ</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

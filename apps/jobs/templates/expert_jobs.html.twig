@@ -1,0 +1,36 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/authenzs/expert/layout.tsx + jobs/page.tsx (page drawn by static/js/expert.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/expert.css') }}"><meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+{% set u = request.user %}
+<div class="tl-ex">
+  <header class="tl-ex-head">
+    <div class="tl-ex-head__in">
+      <div class="tl-ex-brand">
+        <a href="{{ path('authenzs/expert/jobs') }}"><span>TRUST LAB</span><span>EXPERT SPECIALIST PORTAL</span></a>
+      </div>
+      <nav class="tl-ex-nav">
+        <a href="{{ path('authenzs/expert/jobs') }}" class="is-on">รายการงานตรวจวิเคราะห์ (Inspection Queue)</a>
+      </nav>
+      <div class="tl-ex-me">
+        <div class="tl-ex-me__info">
+          <div>{{ u.full_name ?: (u.username ?: 'ผู้เชี่ยวชาญ') }}</div>
+          <div>{{ u.role == 'expert' ? 'Senior Authentication Inspector' : (u.role ?: 'Staff') }}</div>
+        </div>
+        <form method="post" action="{{ path('logout') }}">
+          {{ csrf_field() }}
+          <button type="submit" class="tl-ex-out">ออกจากระบบ</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  <main class="tl-ex-main">
+    <div id="tl-xp" data-booking-url="{{ path('authenzs/administator/booking') }}"></div>
+  </main>
+  <footer class="tl-ex-foot">TRUST LAB LABORATORY SYSTEM — EXPERT WORKBENCH v1.0 (SECURE RESTRICTED ACCESS)</footer>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/expert.js') }}"></script>{% endblock %}

@@ -1,0 +1,58 @@
+{# Old components/public/CookieConsent.tsx (shown by public.js when no consent is stored). #}
+<div class="tl-cookie" data-cookie-consent role="region" aria-label="การแจ้งเตือนคุกกี้" hidden>
+  <div class="tl-cookie__card">
+    <div class="tl-cookie__body">
+      <div class="tl-cookie__head">
+        <div class="tl-cookie__icon">{{ icon('cookie', '', 24) }}</div>
+        <div class="tl-cookie__text">
+          <div class="tl-cookie__title-row">
+            <div class="tl-cookie__icon-sm">{{ icon('cookie', '', 16) }}</div>
+            <h3 class="tl-cookie__title"><span>นโยบายความเป็นส่วนตัวและการใช้คุกกี้</span><span class="tl-cookie__pdpa">PDPA</span></h3>
+          </div>
+          <p class="tl-cookie__desc">
+            เว็บไซต์ <strong>TRUST LAB</strong> มีการใช้งานคุกกี้ (Cookies) เพื่อมอบประสบการณ์การใช้งานที่ดีที่สุด เพิ่มประสิทธิภาพความปลอดภัย และพัฒนาการให้บริการตรวจวิเคราะห์สินค้าแบรนด์เนมให้ตอบโจทย์คุณมากยิ่งขึ้น
+            <a href="{{ path('privacy-policy') }}">อ่านนโยบายความเป็นส่วนตัว</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="tl-cookie__settings" data-cookie-settings hidden>
+        <div class="tl-cookie__pref">
+          <div class="tl-cookie__pref-text">
+            <div class="tl-cookie__pref-title"><span>คุกกี้ที่จำเป็นต่อการใช้งาน (Strictly Necessary)</span>{{ icon('lock', 'tl-cookie__lock', 14) }}</div>
+            <p>จำเป็นสำหรับการทำงานพื้นฐานของระบบ เช่น การรักษาความปลอดภัยและการจองคิว (ไม่สามารถปิดได้)</p>
+          </div>
+          <span class="tl-cookie__always">เปิดใช้งานเสมอ</span>
+        </div>
+        <div class="tl-cookie__pref">
+          <div class="tl-cookie__pref-text">
+            <div class="tl-cookie__pref-title">คุกกี้เพื่อการวิเคราะห์และประสิทธิภาพ (Analytics)</div>
+            <p>ช่วยให้เราเข้าใจพฤติกรรมการเข้าชมเว็บไซต์ เพื่อปรับปรุงระบบและคุณภาพการบริการให้ดียิ่งขึ้น</p>
+          </div>
+          <button type="button" class="tl-switch is-on" role="switch" aria-checked="true" data-cookie-pref="analytics"><span></span></button>
+        </div>
+        <div class="tl-cookie__pref">
+          <div class="tl-cookie__pref-text">
+            <div class="tl-cookie__pref-title">คุกกี้เพื่อการตลาด (Marketing &amp; Social Media)</div>
+            <p>ใช้เพื่อนำเสนอโปรโมชันและสิทธิประโยชน์สมาชิกที่เหมาะสมกับความสนใจของคุณ</p>
+          </div>
+          <button type="button" class="tl-switch" role="switch" aria-checked="false" data-cookie-pref="marketing"><span></span></button>
+        </div>
+      </div>
+
+      <div class="tl-cookie__actions">
+        <button type="button" class="tl-cookie__toggle" data-cookie-toggle>
+          {{ icon('settings', '', 14) }}
+          <span data-cookie-toggle-label>ตั้งค่าความเป็นส่วนตัว</span>
+          <span class="tl-cookie__chev-down">{{ icon('chevron-down', '', 14) }}</span>
+          <span class="tl-cookie__chev-up" hidden>{{ icon('chevron-up', '', 14) }}</span>
+        </button>
+        <div class="tl-cookie__buttons">
+          <button type="button" class="tl-cookie__btn tl-cookie__btn--save" data-cookie-save hidden>{{ icon('check', '', 16) }}<span>บันทึกการตั้งค่า</span></button>
+          <button type="button" class="tl-cookie__btn tl-cookie__btn--reject" data-cookie-reject>ปฏิเสธคุกกี้ที่ไม่จำเป็น</button>
+          <button type="button" class="tl-cookie__btn tl-cookie__btn--accept" data-cookie-accept>{{ icon('shield-check', '', 16) }}<span>ยอมรับทั้งหมด</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

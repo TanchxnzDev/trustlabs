@@ -1,0 +1,120 @@
+{% extends "layouts/public.html.twig" %}
+{% import "partials/heroicons.html.twig" as hi %}
+{% macro src(u) %}{{ u starts with 'http' ? u : path(u|trim('/', 'left')) }}{% endmacro %}
+{% import _self as v %}
+
+{% block content %}
+<main class="tl-main tl-main--flex">
+  {% include "partials/header.html.twig" %}
+
+  <section class="tl-phero tl-phero--verify">
+    <div class="tl-phero__shade"></div>
+    <div class="tl-container tl-phero__inner">
+      <p class="tl-phero__eyebrow">ONLINE CERTIFICATE VERIFICATION</p>
+      <h1 class="tl-phero__title">CERTIFICATE VERIFICATION</h1>
+      <p class="tl-phero__desc">ระบบตรวจสอบผลใบรับรองความถูกต้องอย่างเป็นทางการจากฐานข้อมูลสถาบัน TRUST LAB</p>
+    </div>
+  </section>
+
+  <section class="tl-verify">
+    <div class="tl-container">
+      <div class="tl-verify__wrap">
+        <section class="tl-verify__search">
+          <div class="tl-verify__search-head">
+            <h2>ENTER CERTIFICATE ID</h2>
+            <p>กรอกหมายเลขรหัสใบรับรอง (เช่น TL2500001 หรือ TL2500002) หรือสแกน QR Code เพื่อเช็คสถานะผลตรวจความแท้</p>
+          </div>
+          <form class="tl-verify__form" method="get" action="{{ path('verify') }}" data-verify-form>
+            <input type="text" name="id" required value="{{ cert_id }}" placeholder="เช่น TL2500001" aria-label="Certificate ID">
+            <button type="submit" data-loading="กำลังตรวจ...">ตรวจสอบ</button>
+          </form>
+        </section>
+
+        {% if searched and result %}
+          {% set r = result %}
+          <section class="tl-verify__result">
+            <div class="tl-vbanner tl-vbanner--{{ r.type }}">
+              <div class="tl-vbanner__icon">{{ hi.svg(r.type == 'fake' ? 'close' : (r.type == 'inconclusive' ? 'search' : 'check'), 'tl-i8', 2.5) }}</div>
+              <div class="tl-vbanner__text">
+                <h2>{{ r.title }}</h2>
+                <p>{{ r.desc }}</p>
+              </div>
+            </div>
+
+            <div class="tl-vcards">
+              <div class="tl-vcard-img">
+                <div class="tl-vcard-img__box"><img src="{{ v.src(r.main) }}" alt="{{ r.model }}"></div>
+                <a href="{{ path(r.download|trim('/', 'left')) }}" target="_blank" rel="noopener noreferrer">DOWNLOAD CERTIFICATE PDF</a>
+              </div>
+              <div class="tl-vcard-info">
+                <h3>CERTIFICATE DETAILS</h3>
+                <div class="tl-vtable">
+                  <div><span>Certificate ID</span><span class="tl-vtable__id">{{ r.id }}</span></div>
+                  <div><span>Brand (แบรนด์)</span><span class="tl-vtable__val">{{ r.brand }}</span></div>
+                  <div><span>Model (รุ่น)</span><span class="tl-vtable__val">{{ r.model }}</span></div>
+                  <div><span>Category (ประเภท)</span><span class="tl-vtable__val">{{ r.category }}</span></div>
+                  <div><span>Authentication Result</span><span class="tl-vbadge tl-vbadge--{{ r.type }}">{{ r.result }}</span></div>
+                  <div><span>Date of Issue (วันที่ตรวจ)</span><span class="tl-vtable__val tl-vtable__val--plain">{{ r.issue }}</span></div>
+                  <div><span>Inspected By</span><span class="tl-vtable__val tl-vtable__val--plain">{{ r.inspected_by }}</span></div>
+                  <div><span>Total Checkpoints</span><span class="tl-vtable__cp">100+ POINTS CHECKED</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-vphotos" data-vphotos>
+              <div class="tl-vphotos__head">
+                <h3>PRODUCT DETAILS &amp; CLOSE-UPS</h3>
+                <p>ภาพถ่ายเจาะลึก 5 จุดตรวจสอบหลักของตัวสินค้าจริง ณ วันที่ตรวจ</p>
+              </div>
+              <div class="tl-vphotos__grid">
+                {% for url in r.details %}
+                  <button type="button" class="tl-vthumb{{ loop.first ? ' is-active' }}" data-vthumb="{{ v.src(url) }}">
+                    <img src="{{ v.src(url) }}" alt="Detail {{ loop.index }}" loading="lazy">
+                    <span>0{{ loop.index }}</span>
+                  </button>
+                {% endfor %}
+              </div>
+              <div class="tl-vphotos__big"><img src="{{ v.src(r.details|first) }}" alt="Product close-up inspection detail" data-vbig></div>
+            </div>
+
+            <div class="tl-vnotes">
+              <div class="tl-vnote">
+                <div class="tl-vnote__icon">{{ hi.svg('clock', 'tl-i5', 1.5) }}</div>
+                <div class="tl-vnote__text">
+                  <h4>ONLINE VERIFICATION VALID UNTIL</h4>
+                  <h3>{{ r.valid_until }}</h3>
+                  <p>เนื่องจากสภาพกระเป๋าและตำหนิอาจแปรผันตามระยะเวลาและการใช้งานของลูกค้า TRUST LAB แนะนำให้ตรวจผลซ้ำอีกครั้งหากอายุใบเซอร์เกิน 6 เดือนก่อนทำการซื้อขาย</p>
+                </div>
+              </div>
+              <div class="tl-vnote">
+                <div class="tl-vnote__icon">{{ hi.svg('exclamation', 'tl-i5', 1.5) }}</div>
+                <div class="tl-vnote__text tl-vnote__text--15">
+                  <h4>IMPORTANT NOTICE</h4>
+                  <ul>
+                    <li>ใบเซอร์สะท้อนสภาวะและตำหนิสินค้า ณ วันที่ส่งตรวจเท่านั้น</li>
+                    <li>ใบเซอร์เป็นการวิเคราะห์ความเห็นอิสระของสถาบัน ไม่ใช่เกณฑ์รับรองกรรมสิทธิ์หรือรับประกันโดยตัวแบรนด์ผู้ผลิต</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        {% elseif searched %}
+          <section class="tl-vnotfound">
+            <div class="tl-vnotfound__icon">{{ hi.svg('exclamation', 'tl-i8', 2) }}</div>
+            <div class="tl-vnotfound__text">
+              <h2>CERTIFICATE NOT FOUND</h2>
+              <p>ไม่พบข้อมูลหมายเลขใบรับรองนี้ในระบบ กรุณาตรวจสอบตัวสะกดหมายเลข Certificate ID อีกครั้ง หรือติดต่อฝ่ายบริการลูกค้าเพื่อตรวจสอบเพิ่มเติม</p>
+            </div>
+            <div class="tl-vnotfound__actions">
+              <a href="{{ path('booking') }}" class="tl-vnotfound__primary">นัดหมายจองคิวส่งตรวจใหม่</a>
+              <a href="{{ path('contact') }}" class="tl-vnotfound__secondary">ติดต่อฝ่ายสนับสนุน</a>
+            </div>
+          </section>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html.twig" %}
+</main>
+{% endblock %}

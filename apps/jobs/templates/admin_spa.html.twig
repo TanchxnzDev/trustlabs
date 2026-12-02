@@ -1,0 +1,16 @@
+{% extends "layouts/admin.html.twig" %}
+{# A back-office page drawn by one script: root_id, styles (list), script. #}
+
+{% block head %}{% for css in styles %}<link rel="stylesheet" href="{{ static('css/' ~ css) }}">{% endfor %}{% endblock %}
+
+{% block content %}
+<div id="{{ root_id }}"
+     data-sprite="{{ static('icons/sprite.svg') }}"
+     data-admin-base="{{ path('authenzs/administator') }}"
+     data-user-id="{{ request.user.id }}"
+     data-role="{{ request.user.role }}"{% if page is defined %}
+     data-page="{{ page }}"{% endif %}{% if api_base is defined %}
+     data-api-base="{{ api_base }}"{% endif %}></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/' ~ script) }}"></script>{% endblock %}

@@ -1,0 +1,29 @@
+# TRUST LAB THAILAND
+
+> TRUST LAB THAILAND (ทรัสท์ แล็บ) is an independent third-party luxury authentication laboratory at Siam Square One, Bangkok, Thailand. It inspects bags, watches, clothes, shoes and accessories at 100+ checkpoints and issues certificates that anyone can verify online with a Certificate ID or QR code. It does not buy or sell goods and is not affiliated with any brand.
+
+Key facts:
+
+- Address: Unit MS1107, Floor 1, Siam Square One, 388 Rama I Road, Pathum Wan, Bangkok 10330, Thailand
+- Phone: +66 64 067 8666 · LINE: @trustlab · Email: trustlabthailand@gmail.com
+- Opening hours: daily 11:30–20:30 (Asia/Bangkok, UTC+7)
+- Prices (from): photo review 500 THB per item (no certificate); in-person authentication with certificate 1,000 THB (15-day certificate) or 3,000 THB (90-day certificate). Final price depends on category, brand and membership level.
+- Results: AUTHENTIC, NOT AUTHENTICATED, or UNABLE TO AUTHENTICATE.
+- A certificate is the laboratory's independent opinion of the item's condition on the inspection date; it is not a brand guarantee.
+
+## Main pages
+
+- [Services & Pricing](https://www.trustlabthailand.com/services): services, prices and what each includes
+- [Authentication Process](https://www.trustlabthailand.com/authentication-process): the 100+ checkpoint method and laboratory equipment
+- [Certificate Verification](https://www.trustlabthailand.com/verify): check a certificate by Certificate ID or QR code (`/verify?id=<Certificate ID>`)
+- [FAQ](https://www.trustlabthailand.com/faq): short answers about prices, results, certificates and booking
+- [Book Authentication](https://www.trustlabthailand.com/booking): online booking
+- [About](https://www.trustlabthailand.com/about): mission and independence
+- [Contact](https://www.trustlabthailand.com/contact): address, phone, LINE and map
+
+## Optional
+
+- [Partner Program](https://www.trustlabthailand.com/partner): for resale shops, consignment stores and auction houses
+- [Terms of Service](https://www.trustlabthailand.com/terms)
+- [Privacy Policy](https://www.trustlabthailand.com/privacy-policy)
+- [Full reference for AI assistants](https://www.trustlabthailand.com/llms-full.txt)

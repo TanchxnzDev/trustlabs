@@ -1,0 +1,11 @@
+{% extends "layouts/base.html.twig" %}
+{% block title %}{{ status }} | TRUST LAB THAILAND{% endblock %}
+{% block body %}
+<main class="min-vh-100 d-flex align-items-center justify-content-center bg-white px-4">
+  <div class="text-center" style="max-width: 420px">
+    <p class="tl-eyebrow mb-2">ERROR {{ status }}</p>
+    <h1 class="h4 fw-bold text-neutral-900 mb-3">{{ message }}</h1>
+    <a href="{{ path('') }}" class="btn btn-dark rounded-0 px-4">กลับหน้าแรก</a>
+  </div>
+</main>
+{% endblock %}

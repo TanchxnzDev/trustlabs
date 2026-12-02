@@ -1,0 +1,21 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/(public)/booking/page.tsx: Header, <main> with the BookingWizard, Footer. #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/booking.css') }}">{% endblock %}
+
+{% block content %}
+<div class="tl-bk-page">
+  {% include "partials/header.html.twig" %}
+  <main class="tl-bk-main">
+    <div id="tl-booking"
+         data-sprite="{{ static('icons/sprite.svg') }}"
+         data-partner-url="{{ path('partner') }}"
+         data-terms-url="{{ path('terms') }}"
+         data-result-url="{{ path('booking/result') }}"
+         data-bank-logo="{{ path('TheDaily-K-Logo-new-K-PLUS-927x1024.webp') }}"></div>
+  </main>
+  {% include "partials/footer.html.twig" %}
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/booking.js') }}"></script>{% endblock %}

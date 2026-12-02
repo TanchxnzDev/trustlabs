@@ -1,0 +1,129 @@
+{#
+  Back office layout (old app/authenzs/administator/layout.tsx).
+  Pages set: page_title (optional) and blocks "head", "content", "scripts".
+#}
+{% set base = '/authenzs/administator' %}
+{% set menu = [
+  {category: 'MAIN MENU', items: [
+    {label: 'Dashboard', href: base ~ '/dashboard', icon: 'layout-dashboard'},
+    {label: 'Walk-in (New Sale)', href: base ~ '/walk-in', icon: 'user-plus'},
+    {label: 'Booking', href: base ~ '/booking', icon: 'calendar'},
+    {label: 'Job List', href: base ~ '/jobs', icon: 'list-todo'},
+    {label: 'Queue Management', href: base ~ '/queue', icon: 'hourglass'},
+    {label: 'Operations & Delivery', href: base ~ '/operations', icon: 'truck'},
+  ]},
+  {category: 'AUTHENTICATION', items: [
+    {label: 'In Progress', href: base ~ '/auth/progress', icon: 'activity'},
+    {label: 'Completed', href: base ~ '/auth/completed', icon: 'check-circle-2'},
+    {label: 'Certificate', href: base ~ '/auth/certificates', icon: 'award'},
+    {label: 'QR Verification', href: base ~ '/auth/qr', icon: 'qr-code'},
+  ]},
+  {category: 'CUSTOMER', items: [
+    {label: 'Customers', href: base ~ '/customers', icon: 'users'},
+    {label: 'Membership', href: base ~ '/membership', icon: 'credit-card'},
+    {label: 'Partners & Contacts', href: base ~ '/contacts', icon: 'mail'},
+  ]},
+  {category: 'REPORT', items: [
+    {label: 'Reports', href: base ~ '/reports', icon: 'file-text'},
+    {label: 'Analytics', href: base ~ '/analytics', icon: 'bar-chart-3'},
+  ]},
+  {category: 'SETTING', items: [
+    {label: 'Users', href: base ~ '/settings/users', icon: 'user-check'},
+    {label: 'Services & Pricing', href: base ~ '/settings/pricing', icon: 'badge-dollar-sign'},
+    {label: 'Promo Codes', href: base ~ '/settings/promo-codes', icon: 'tag'},
+    {label: 'System Settings', href: base ~ '/settings/system', icon: 'settings'},
+  ]},
+] %}
+{% set u = request.user %}
+{% set parts = (u.full_name ?? '')|split(' ') %}
+{% if not u.full_name %}{% set initials = 'AD' %}
+{% elseif parts|length >= 2 %}{% set initials = (parts[0]|slice(0, 1) ~ parts[1]|slice(0, 1))|upper %}
+{% else %}{% set initials = u.full_name|slice(0, 2)|upper %}{% endif %}
+
+{% macro sidebar(menu, current, u, initials) %}
+  <div class="tl-adm-nav">
+    <div class="tl-adm-nav__top">
+      <div class="tl-adm-logo">
+        <span>TRUST LAB</span>
+        <span class="tl-adm-logo__badge">{{ icon('shield-check', '', 12) }}<span>OFFICIAL</span></span>
+      </div>
+      <div class="tl-adm-me">
+        <div class="tl-adm-me__av">{{ initials }}</div>
+        <div>
+          <h4>{{ u.full_name ?: 'ระบบ Admin' }}</h4>
+          <p>{{ u.role ?: 'Admin' }}</p>
+        </div>
+      </div>
+      <nav class="tl-adm-menu">
+        {% for section in menu %}
+          <section>
+            <h5>{{ section.category }}</h5>
+            <ul>
+              {% for item in section.items %}
+                <li><a href="{{ path(item.href) }}" class="{{ current == item.href ? 'is-on' : '' }}">{{ icon(item.icon, '', 16) }}<span>{{ item.label }}</span></a></li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="tl-adm-nav__foot"><p>SECURE SHIELDED ZONE</p></div>
+  </div>
+{% endmacro %}
+
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="base-path" content="{{ path('') }}">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% if page_title is defined and page_title %}{{ page_title }} | {% endif %}TRUST LAB THAILAND | Professional Luxury Authentication Laboratory</title>
+  <link rel="icon" href="{{ path('logo-trust-lab.png') }}">
+  <link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ static('css/theme.css') }}">
+  <link rel="stylesheet" href="{{ static('css/tl.css') }}">
+  <link rel="stylesheet" href="{{ static('css/admin.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="tl-page tl-admin">
+  <div class="tl-adm">
+    <div class="tl-adm-toasts" id="tl-adm-toasts"></div>
+
+    <aside class="tl-adm__side">{{ _self.sidebar(menu, request.path, u, initials) }}</aside>
+
+    <div class="tl-adm-shade" data-drawer-close hidden></div>
+    <aside class="tl-adm-drawer" id="tl-adm-drawer" hidden>
+      <button type="button" class="tl-adm-drawer__x" data-drawer-close>{{ icon('x', '', 14) }}</button>
+      <div class="tl-adm-drawer__in">{{ _self.sidebar(menu, request.path, u, initials) }}</div>
+    </aside>
+
+    <div class="tl-adm__col">
+      <header class="tl-adm-head">
+        <div class="tl-adm-head__l">
+          <button type="button" class="tl-adm-burger" data-drawer-toggle><span>☰</span></button>
+          <span class="tl-adm-secure">Secure Session Active</span>
+        </div>
+        <div class="tl-adm-head__r">
+          <button type="button" class="tl-adm-bell">{{ icon('bell', '', 16) }}<b>3</b></button>
+          <form method="post" action="{{ path('logout') }}">
+            <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token() }}">
+            <button type="submit" class="tl-adm-out">{{ icon('log-out', '', 14) }}<span>Sign out</span></button>
+          </form>
+        </div>
+      </header>
+      <main class="tl-adm__main">{% block content %}{% endblock %}</main>
+    </div>
+  </div>
+
+  {# The old root app/layout.tsx shows the cookie banner on every page, back office included. #}
+  {% include "partials/cookie_consent.html.twig" %}
+
+  <script src="{{ static('bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ static('js/core.js') }}"></script>
+  <script src="{{ static('js/public.js') }}"></script>
+  <script src="{{ static('js/admin.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

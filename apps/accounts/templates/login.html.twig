@@ -1,0 +1,40 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/login/page.tsx: back-office login (staff and experts). static/js/login.js posts to /api/auth/login; without JS it is a plain form. #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/login.css') }}">{% endblock %}
+
+{% block content %}
+<div class="tl-login">
+  <div class="tl-login__glow1"></div>
+  <div class="tl-login__glow2"></div>
+  <div class="tl-login__card">
+    <div class="tl-login__brand">
+      <div>TRUST LAB <span>THAILAND</span></div>
+      <p>Professional Authentication Back-office</p>
+    </div>
+    <form id="tl-login" class="tl-login__form" method="post" action="{{ path('login') }}"
+          data-line-client="{{ line_client_id }}" data-expert-url="{{ path('authenzs/expert/jobs') }}" data-staff-url="{{ path('authenzs/administator/walk-in') }}">
+      {{ csrf_field() }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="tl-login__err" data-err{% if not error %} hidden{% endif %}>⚠ <span>{{ error }}</span></div>
+      <div class="tl-login__field">
+        <label for="tl-login-user">ชื่อผู้ใช้ (Username)</label>
+        <input id="tl-login-user" type="text" name="username" required value="{{ username }}" placeholder="ป้อนชื่อผู้ใช้" autocomplete="username">
+      </div>
+      <div class="tl-login__field">
+        <label for="tl-login-pass">รหัสผ่าน (Password)</label>
+        <input id="tl-login-pass" type="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="tl-login__go"><span data-label>เข้าสู่ระบบหลังบ้าน</span><span class="tl-login__spin" hidden></span></button>
+      <div class="tl-login__or"><div><div></div></div><span>หรือเข้าสู่ระบบด้วย</span></div>
+      <button type="button" class="tl-login__line" data-line>
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.036 9.564.39.084.922.258 1.057.592.12.303.079.778.039 1.084l-.171 1.027c-.053.303-.252 1.185 1.085.645 1.336-.54 7.21-4.246 9.837-7.27 1.83-2.029 2.153-3.774 2.153-5.246zm-15.148 4.262h-1.637c-.328 0-.594-.265-.594-.594v-4.992c0-.328.266-.594.594-.594h1.637c.328 0 .594.266.594.594v4.992c0 .329-.266.594-.594.594zm3.921 0h-1.637c-.329 0-.595-.265-.595-.594V9.574c0-.328.266-.594.595-.594h.445c.329 0 .595.266.595.594v3.953h1.002c.329 0 .595.266.595.594v.109c0 .329-.266.594-.595.594zm3.328 0h-1.442c-.329 0-.595-.265-.595-.594V9.574c0-.328.266-.594.595-.594h.446c.329 0 .594.266.594.594v.313l1.833-3.667c.108-.216.326-.34.558-.34h.619c.475 0 .762.512.527.925l-1.479 2.593 1.637 2.766c.229.387-.05.88-.499.88h-.651c-.22 0-.422-.112-.538-.299l-1.442-2.316-.208.368v1.663c0 .329-.266.594-.595.594zm4.496-2.585h-1.229V9.574c0-.328.266-.594.594-.594h1.229c.328 0 .594.266.594.594v.109c0 .329-.266.594-.594.594h-.635v1.077h.635c.328 0 .594.266.594.594v.109c0 .329-.266.594-.594.594h-.635v1.111h.635c.328 0 .594.266.594.594v.109c0 .328-.266.594-.594.594h-1.229c-.328 0-.594-.265-.594-.594v-3.722c0-.329.266-.594.594-.594h1.229c.328 0 .594.266.594.594v.109c0 .329-.266.594-.594.594z"/></svg>
+        <span>เข้าสู่ระบบด้วย LINE</span>
+      </button>
+    </form>
+    <div class="tl-login__foot"><p>TRUST LAB LABORATORY SYSTEM v1.0 (XAMPP MYSQL LIVE)</p></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/login.js') }}"></script>{% endblock %}

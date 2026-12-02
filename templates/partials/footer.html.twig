@@ -1,0 +1,59 @@
+{# Old components/public/Footer.tsx #}
+{% set t = i18n_layout.footer %}
+<footer class="tl-footer">
+  <div class="tl-container tl-footer__inner">
+    <div class="tl-footer__grid">
+      <div>
+        <div class="tl-footer__logo">
+          {{ picture('logo trust lab.png', {alt: 'TRUST LAB Logo', width: 150, height: 45, loading: 'lazy'}, '150px') }}
+        </div>
+        <p class="tl-footer__tagline">{{ t.tagline }}</p>
+        <div class="tl-footer__social">
+          <a href="https://www.instagram.com/trustlab.thailand" aria-label="Instagram">Instagram</a>
+          <a href="https://lin.ee/QqbYaFE" aria-label="LINE">LINE</a>
+          <a href="https://www.facebook.com/share/1BZGU36WJZ/?mibextid=wwXIfr" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="tl-footer__title">{{ t.companyTitle }}</h4>
+        <ul class="tl-footer__links">
+          <li><a href="{{ path('about') }}">{{ t.aboutUs }}</a></li>
+          <li><a href="{{ path('authentication-process') }}">{{ t.authProcess }}</a></li>
+          <li><a href="{{ path('partner') }}">{{ t.partnerProg }}</a></li>
+          <li><a href="{{ path('contact') }}">{{ t.contactUs }}</a></li>
+          <li><a href="{{ path('faq') }}">{{ t.faq ?? 'FAQ' }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="tl-footer__title">{{ t.servicesTitle }}</h4>
+        <ul class="tl-footer__links">
+          <li><a href="{{ path('services') }}">{{ t.authService }}</a></li>
+          <li><a href="{{ path('services') }}">{{ t.authCert }}</a></li>
+          <li><a href="{{ path('verify') }}">{{ t.certVerification }}</a></li>
+          <li><a href="{{ path('services') }}">{{ t.membershipProg }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="tl-footer__title">{{ t.contactTitle }}</h4>
+        <ul class="tl-footer__links tl-footer__contact">
+          <li>{{ icon('phone', '', 16) }}<a href="tel:0640678666">{{ t.phoneVal }}</a></li>
+          <li>{{ icon('mail', '', 16) }}<span>{{ t.emailVal }}</span></li>
+          <li>{{ icon('map-pin', 'tl-shrink-0', 16) }}<a href="https://maps.app.goo.gl/j8UoiQ7Ej9w3LbMo7" target="_blank" rel="noopener noreferrer" class="tl-footer__address">{{ t.addressVal }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-footer__disclaimer"><p>{{ t.disclaimer }}</p></div>
+
+    <div class="tl-footer__bottom">
+      <p>{{ t.copyright }}</p>
+      <div class="tl-footer__legal">
+        <a href="{{ path('privacy-policy') }}">{{ t.privacyPolicy }}</a>
+        <a href="{{ path('terms') }}">{{ t.termsConditions }}</a>
+      </div>
+    </div>
+  </div>
+</footer>

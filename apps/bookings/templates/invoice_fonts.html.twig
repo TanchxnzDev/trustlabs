@@ -1,0 +1,4 @@
+{# IBM Plex Sans Thai served locally (the old page @import-ed it from Google Fonts). #}
+{% for w in [[300, 'Light'], [400, 'Regular'], [500, 'Medium'], [600, 'SemiBold'], [700, 'Bold']] %}
+  @font-face { font-family: 'IBM Plex Sans Thai'; font-style: normal; font-weight: {{ w[0] }}; font-display: swap; src: url('{{ static('fonts/ibm-plex-sans-thai/IBMPlexSansThai-' ~ w[1] ~ '.ttf') }}') format('truetype'); }
+{% endfor %}

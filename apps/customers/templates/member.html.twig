@@ -1,0 +1,54 @@
+{% extends "layouts/public.html.twig" %}
+{# Old app/(public)/member/layout.tsx + login / register / dashboard / profile pages (static/js/member.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/member.css') }}">{% endblock %}
+
+{% block content %}
+<div class="tl-mb">
+  {% include "partials/header.html.twig" %}
+  {% if page == 'login' or page == 'register' %}
+    <div class="tl-mb-auth">
+      <div class="tl-mb-card" id="tl-mb" data-page="{{ page }}" data-member-url="{{ path('member') }}" data-login-url="{{ path('member/login') }}" data-staff-url="{{ path('authenzs/administator/walk-in') }}">
+        {% if page == 'login' %}
+          <div class="tl-mb-card__head"><h2>เข้าสู่ระบบสมาชิก</h2><p>กรอกชื่อผู้ใช้งานและรหัสผ่านเพื่อเข้าสู่ Dashboard</p></div>
+          <div class="tl-mb-alert" data-err hidden></div>
+          <form class="tl-mb-form" novalidate>
+            <div><label class="tl-mb-lbl" for="mb-user">ชื่อผู้ใช้งาน หรือเบอร์โทรศัพท์</label><input id="mb-user" name="username" type="text" class="tl-mb-in" placeholder="กรอกชื่อผู้ใช้งานหรือเบอร์โทร" autocomplete="username"></div>
+            <div><label class="tl-mb-lbl" for="mb-pass">รหัสผ่าน</label><input id="mb-pass" name="password" type="password" class="tl-mb-in" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div>
+            <button type="submit" class="tl-mb-go" data-idle="เข้าสู่ระบบ" data-busy="กำลังตรวจสอบข้อมูล...">เข้าสู่ระบบ</button>
+          </form>
+          <div class="tl-mb-card__foot"><span>ยังไม่เป็นสมาชิกกับเรา? </span><a href="{{ path('member/register') }}">สมัครสมาชิกที่นี่</a></div>
+        {% else %}
+          <div class="tl-mb-card__head"><h2>สมัครสมาชิกใหม่</h2><p>เข้าร่วมเป็นครอบครัวเดียวกับ TrustLab Luxury Hub</p></div>
+          <div class="tl-mb-alert" data-err hidden></div>
+          <div class="tl-mb-alert is-ok is-p4" data-ok hidden>สมัครสมาชิกสำเร็จ! กำลังนำคุณเข้าสู่ Dashboard...</div>
+          <form class="tl-mb-form">
+            <div><label class="tl-mb-lbl" for="mb-u">ชื่อผู้ใช้งาน <b>*</b></label><input id="mb-u" name="username" type="text" class="tl-mb-in" placeholder="กรอกชื่อผู้ใช้งานภาษาอังกฤษ" required autocomplete="username"></div>
+            <div><label class="tl-mb-lbl" for="mb-n">ชื่อ-นามสกุลจริง <b>*</b></label><input id="mb-n" name="full_name" type="text" class="tl-mb-in" placeholder="กรอกชื่อจริงของคุณ" required autocomplete="name"></div>
+            <div><label class="tl-mb-lbl" for="mb-p">เบอร์โทรศัพท์ <b>*</b></label><input id="mb-p" name="phone_number" type="tel" class="tl-mb-in" placeholder="กรอกเบอร์โทรศัพท์มือถือ" required autocomplete="tel"></div>
+            <div><label class="tl-mb-lbl" for="mb-e">อีเมล (ไม่บังคับ)</label><input id="mb-e" name="email" type="email" class="tl-mb-in" placeholder="example@email.com" autocomplete="email"></div>
+            <div><label class="tl-mb-lbl" for="mb-w">รหัสผ่าน <b>*</b></label><input id="mb-w" name="password" type="password" class="tl-mb-in" placeholder="กรอกรหัสผ่าน (อย่างน้อย 6 ตัวอักษร)" required minlength="6" autocomplete="new-password"></div>
+            <button type="submit" class="tl-mb-go" data-idle="สมัครสมาชิก" data-busy="กำลังลงทะเบียนสมาชิก...">สมัครสมาชิก</button>
+          </form>
+          <div class="tl-mb-card__foot"><span>เป็นสมาชิกกับเราอยู่แล้ว? </span><a href="{{ path('member/login') }}">เข้าสู่ระบบที่นี่</a></div>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="tl-container tl-mb-wrap">
+      <div class="tl-mb-bar">
+        <div><h1>ยินดีต้อนรับ, {{ request.user.full_name ?: 'ลูกค้าทั่วไป' }}</h1><p>การจัดการเครดิตสะสม ประวัติการตรวจสินค้า และประวัติการจองคิวของคุณ</p></div>
+        <div class="tl-mb-tabs">
+          <a href="{{ path('member') }}" class="{{ page == 'dashboard' ? 'is-on' }}">ภาพรวม</a>
+          <a href="{{ path('member/profile') }}" class="{{ page == 'profile' ? 'is-on' }}">โปรไฟล์สมาชิก</a>
+        </div>
+      </div>
+      <div id="tl-mb" data-page="{{ page }}" data-qr="{{ path('QR.png') }}" data-verify-url="{{ path('verify') }}" data-booking-url="{{ path('booking') }}" data-home-url="{{ path('') }}"></div>
+    </div>
+    <form id="tl-mb-logout" method="post" action="{{ path('logout') }}" hidden>{{ csrf_field() }}<input type="hidden" name="next" value="{{ path('') }}"></form>
+  {% endif %}
+  {% include "partials/footer.html.twig" %}
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/member.js') }}"></script>{% endblock %}

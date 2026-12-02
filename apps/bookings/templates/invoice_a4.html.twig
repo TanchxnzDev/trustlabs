@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ใบกำกับภาษี {{ inv_no }} - Trust Lab</title>
+<style>
+  {% include '@bookings/invoice_fonts.html.twig' %}
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'IBM Plex Sans Thai',sans-serif; background:#e5e7eb; color:#111827; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .page { background:#fff; width:210mm; min-height:297mm; margin:20px auto; padding:16mm 18mm; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.1); border-radius:2px; page-break-after:always; }
+
+  .top-corner { position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 70px 70px 0; border-color:transparent #111827 transparent transparent; }
+
+  .header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; border-bottom:1px solid #e5e7eb; padding-bottom:14px; }
+  .brand-title { font-size:20px; font-weight:800; letter-spacing:2px; color:#111; }
+  .brand-slogan { font-size:7px; font-weight:700; color:#6b7280; letter-spacing:1.5px; }
+  .company-details { font-size:10px; color:#374151; line-height:1.5; margin-top:8px; }
+
+  .invoice-title-block { text-align:right; margin-right:20px; }
+  .inv-main-title { font-size:22px; font-weight:800; color:#111; letter-spacing:2px; }
+  .inv-sub-title { font-size:14px; font-weight:700; color:#111; margin-top:-2px; }
+  .inv-en-title { font-size:8px; font-weight:700; color:#6b7280; letter-spacing:1px; margin-bottom:8px; }
+
+  .doc-meta-table { margin-left:auto; border-collapse:collapse; font-size:10.5px; }
+  .doc-meta-table td { padding:2px 4px; color:#374151; text-align:left; }
+  .doc-meta-table td:first-child { font-weight:700; color:#4b5563; }
+
+  .customer-box { display:flex; justify-content:space-between; background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:12px 16px; margin-bottom:16px; gap:16px; }
+  .cust-label { font-size:8.5px; font-weight:700; color:#9ca3af; text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; }
+  .cust-name { font-size:13px; font-weight:700; color:#111827; margin-bottom:4px; }
+  .cust-info { font-size:10.5px; color:#374151; line-height:1.5; }
+
+  .items-table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+  .items-table thead tr { background:#f3f4f6; border-top:1px solid #d1d5db; border-bottom:1px solid #d1d5db; }
+  .items-table th { padding:8px 10px; font-size:10px; font-weight:700; color:#374151; text-transform:uppercase; }
+  .items-table tbody tr { border-bottom:1px solid #f3f4f6; }
+  .items-table td { padding:10px; font-size:11px; color:#1f2937; vertical-align:middle; }
+
+  .summary-wrapper { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; gap:20px; }
+  .baht-text-box { flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .baht-text { font-size:12px; font-weight:700; color:#111827; background:#f3f4f6; padding:8px 12px; border-radius:6px; border-left:4px solid #111827; margin-bottom:10px; }
+  .note-box { font-size:10px; color:#4b5563; line-height:1.5; background:#fffbeb; padding:8px 12px; border-radius:6px; border-left:3px solid #f59e0b; }
+
+  .calc-table { width:290px; border-collapse:collapse; font-size:11px; }
+  .calc-table td { padding:4px 0; color:#4b5563; }
+  .calc-table td:last-child { color:#111827; font-weight:600; }
+  .grand-total-row td { background:#f3f4f6; color:#111827 !important; font-size:13px; font-weight:800; padding:8px 10px; border-radius:4px; border:1px solid #e5e7eb; border-top:2px solid #111827; }
+
+  .signatures-wrapper { display:flex; justify-content:space-between; align-items:flex-end; margin-top:30px; padding-top:20px; border-top:1px solid #e5e7eb; text-align:center; }
+  .sig-box { width:180px; }
+  .sig-line { border-bottom:1px dashed #9ca3af; height:45px; margin-bottom:8px; }
+  .sig-label { font-size:10px; font-weight:600; color:#374151; }
+  .sig-date { font-size:9px; color:#9ca3af; margin-top:4px; }
+  .thank-box { font-size:11px; font-weight:700; color:#111827; line-height:1.4; }
+  .thank-box span { font-size:8px; color:#6b7280; letter-spacing:1px; }
+
+  .bottom-watermark { position:absolute; bottom:12mm; left:0; right:0; text-align:center; font-size:7.5px; font-weight:700; color:#9ca3af; letter-spacing:2px; }
+
+  @media print {
+    @page { size:A4; margin:0; }
+    body { background:#fff; }
+    .page { margin:0; width:100%; min-height:297mm; padding:16mm 18mm; box-shadow:none; border-radius:0; }
+  }
+</style>
+</head>
+<body>
+{% for set in [['ต้นฉบับ', 'ORIGINAL'], ['คู่ฉบับ', 'COPY']] %}
+<div class="page">
+  <div class="top-corner"></div>
+
+  <div class="header">
+    <div class="company-brand">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="{{ logo }}" alt="Logo" style="height:38px;" />
+        <div>
+          <div class="brand-title">TRUST LAB</div>
+          <div class="brand-slogan">VERIFY · INSPECT · ASSURE</div>
+        </div>
+      </div>
+      <div class="company-details">
+        <strong>{{ comp.name }}</strong><br>
+        {{ comp.line1 }}<br>
+        {{ comp.line2 }}<br>
+        เลขประจำตัวผู้เสียภาษี {{ comp.tax }}<br>
+        โทร. {{ comp.tel }}
+      </div>
+    </div>
+
+    <div class="invoice-title-block">
+      <div class="inv-main-title">ใบกำกับภาษี</div>
+      <div class="inv-sub-title">{{ set[0] }}</div>
+      <div class="inv-en-title">TAX INVOICE ({{ set[1] }})</div>
+
+      <table class="doc-meta-table">
+        <tr><td>เลขที่</td><td>: {{ inv_no }}</td></tr>
+        <tr><td>วันที่</td><td>: {{ date }}</td></tr>
+        <tr><td>เครดิต</td><td>: {{ credit_days }}</td></tr>
+        <tr><td>ครบกำหนด</td><td>: {{ due_date }}</td></tr>
+        <tr><td>ผู้ขาย</td><td>: {{ seller }}</td></tr>
+        <tr><td>อ้างอิง</td><td>: {{ ref_qt }}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="customer-box">
+    <div style="flex:1.2;">
+      <div class="cust-label">ลูกค้า / ผู้ซื้อ</div>
+      <div class="cust-name">{{ cname }} {{ cbranch ? '(' ~ cbranch ~ ')' : '' }}</div>
+      <div class="cust-info">{{ caddress }}</div>
+      <div class="cust-info" style="margin-top:4px;"><strong>เลขประจำตัวผู้เสียภาษี:</strong> {{ ctax }}</div>
+    </div>
+    <div style="flex:0.8;border-left:1px solid #e5e7eb;padding-left:16px;">
+      <div class="cust-info"><strong>ชื่อผู้ติดต่อ:</strong> {{ ccontact }}</div>
+      <div class="cust-info"><strong>เบอร์โทร:</strong> {{ cphone }}</div>
+      <div class="cust-info"><strong>อีเมล:</strong> {{ cemail }}</div>
+    </div>
+  </div>
+
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th style="width:40px;text-align:center;">#</th>
+        <th style="text-align:left;">รายละเอียด</th>
+        <th style="width:60px;text-align:center;">จำนวน</th>
+        <th style="width:100px;text-align:right;">ราคาต่อหน่วย</th>
+        <th style="width:90px;text-align:right;">ส่วนลด</th>
+        <th style="width:110px;text-align:right;">มูลค่า</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if has_items %}
+        {% for r in a4_rows %}
+        <tr>
+          <td style="text-align:center;">{{ r.no }}</td>
+          <td>{{ r.name }} ({{ pbrand }} {{ pmodel }})</td>
+          <td style="text-align:center;">{{ r.qty }}</td>
+          <td style="text-align:right;">{{ r.price }}</td>
+          <td style="text-align:right;">{{ r.discount }}</td>
+          <td style="text-align:right;font-weight:700;">{{ r.amount }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td style="text-align:center;">1</td>
+          <td>บริการตรวจสอบสินค้า Luxury Product ({{ pbrand }} {{ pmodel }})</td>
+          <td style="text-align:center;">1</td>
+          <td style="text-align:right;">{{ subtotal }}</td>
+          <td style="text-align:right;">{{ discount }}</td>
+          <td style="text-align:right;font-weight:700;">{{ total }}</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+
+  <div class="summary-wrapper">
+    <div class="baht-text-box">
+      <div class="baht-text">{{ baht_text }}</div>
+      <div class="note-box">
+        <strong>หมายเหตุ:</strong> {{ note }}
+      </div>
+    </div>
+
+    <table class="calc-table">
+      <tr><td>รวมเป็นเงิน</td><td style="text-align:right;">{{ subtotal }} บาท</td></tr>
+      <tr><td>ส่วนลด</td><td style="text-align:right;">{{ discount }} บาท</td></tr>
+      <tr><td>จำนวนเงินหลังหักส่วนลด</td><td style="text-align:right;">{{ after }} บาท</td></tr>
+      <tr><td>ภาษีมูลค่าเพิ่ม 7%</td><td style="text-align:right;">{{ vat }} บาท</td></tr>
+      <tr><td>ราคาไม่รวมภาษีมูลค่าเพิ่ม</td><td style="text-align:right;">{{ before_vat }} บาท</td></tr>
+      <tr class="grand-total-row">
+        <td>จำนวนเงินรวมทั้งสิ้น</td>
+        <td style="text-align:right;">{{ total }} บาท</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="signatures-wrapper">
+    <div class="thank-box" style="text-align:left;">
+      ขอบคุณที่ใช้บริการ<br>
+      <span>THANK YOU</span>
+    </div>
+
+    <div class="sig-box">
+      <div class="sig-line"></div>
+      <div class="sig-label">ผู้อนุมัติ</div>
+      <div class="sig-date">วันที่ ..... / ..... / ..........</div>
+    </div>
+  </div>
+
+  <div class="bottom-watermark">
+    TRUST LAB THAILAND · VERIFY · INSPECT · ASSURE
+  </div>
+</div>
+{% endfor %}
+<script src="{{ static('js/print_soon.js') }}" data-delay="600"></script>
+</body>
+</html>

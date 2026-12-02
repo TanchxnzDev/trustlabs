@@ -1,0 +1,13 @@
+# TRUST LAB THAILAND
+User-agent: *
+Allow: /
+Disallow: /authenzs/
+Disallow: /trustlabcam
+Disallow: /api/
+Disallow: /member
+Disallow: /login
+Disallow: /booking/result
+Disallow: /pos-display
+Disallow: /media/
+
+Sitemap: https://www.trustlabthailand.com/sitemap.xml

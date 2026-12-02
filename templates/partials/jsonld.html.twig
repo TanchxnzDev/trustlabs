@@ -1,0 +1,75 @@
+{#
+  Structured data (schema.org JSON-LD) for search engines and AI answers. Started from the old
+  components/public/JsonLd.tsx. Every page: the business (ProfessionalService, a LocalBusiness) and
+  the website. Per page: BreadcrumbList; Services page: the service with its three prices;
+  FAQ page: FAQPage (same text as the page). Contact details must match the footer and Contact page.
+#}
+{% set site = 'https://www.trustlabthailand.com' %}
+{% set org_id = site ~ '/#organization' %}
+{% set organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': org_id,
+  'name': 'TRUST LAB THAILAND',
+  'legalName': 'TRUST LAB THAILAND CO., LTD.',
+  'alternateName': ['TRUST LAB', 'Trust Lab Thailand', 'สถาบันตรวจสอบแบรนด์เนม ทรัสท์ แล็บ'],
+  'url': site,
+  'logo': {'@type': 'ImageObject', 'url': site ~ '/logo-trust-lab.png', 'width': 1123, 'height': 794},
+  'image': [site ~ '/images/hero/hero-01.jpg', site ~ '/images/authen.jpg'],
+  'description': 'ห้องปฏิบัติการอิสระและสถาบันตรวจสอบสินค้าแบรนด์เนมระดับมืออาชีพ ออกใบรับรองความแท้ (E-Certificate) พร้อมระบบตรวจสอบออนไลน์ ด้วยมาตรฐาน 100+ จุดตรวจสอบ',
+  'slogan': 'VERIFY · INSPECT · ASSURE',
+  'telephone': '+66640678666',
+  'email': 'trustlabthailand@gmail.com',
+  'address': {'@type': 'PostalAddress', 'streetAddress': 'อาคารสยามสแควร์ วัน ชั้น 1 ห้อง MS1107 388 ถนนพระราม 1', 'addressLocality': 'ปทุมวัน', 'addressRegion': 'กรุงเทพมหานคร', 'postalCode': '10330', 'addressCountry': 'TH'},
+  'geo': {'@type': 'GeoCoordinates', 'latitude': 13.7468757, 'longitude': 100.5346492},
+  'hasMap': 'https://maps.app.goo.gl/j8UoiQ7Ej9w3LbMo7',
+  'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens': '11:30', 'closes': '20:30'}],
+  'priceRange': '฿500–฿3,000',
+  'currenciesAccepted': 'THB',
+  'areaServed': {'@type': 'Country', 'name': 'Thailand'},
+  'knowsAbout': ['Luxury goods authentication', 'Handbag authentication', 'Luxury watch authentication', 'Certificate of authenticity', 'Chanel', 'Hermès', 'Louis Vuitton', 'Dior', 'Gucci', 'Rolex', 'Patek Philippe', 'Cartier'],
+  'sameAs': ['https://line.me/ti/p/@trustlab', 'https://www.instagram.com/trustlab.thailand', 'https://www.facebook.com/share/1BZGU36WJZ/'],
+} %}
+{% set website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': site ~ '/#website',
+  'url': site,
+  'name': 'TRUST LAB THAILAND',
+  'inLanguage': ['th', 'en'],
+  'publisher': {'@id': org_id},
+} %}
+{% set schemas = [organization, website] %}
+{% if seo.breadcrumb ?? null %}{% set schemas = schemas|merge([seo.breadcrumb]) %}{% endif %}
+{% set path = request.path|trim('/', 'right') ?: '/' %}
+{% if path == '/services' %}
+  {% set offer = {'@type': 'Offer', 'priceCurrency': 'THB', 'availability': 'https://schema.org/InStock', 'seller': {'@id': org_id}} %}
+  {% set schemas = schemas|merge([{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': site ~ '/services#authentication',
+    'name': 'Luxury Goods Authentication & E-Certificate Verification',
+    'serviceType': 'Luxury Goods Inspection & Certification',
+    'provider': {'@id': org_id},
+    'areaServed': {'@type': 'Country', 'name': 'Thailand'},
+    'description': 'บริการตรวจสอบความแท้ของกระเป๋า นาฬิกา และสินค้าแบรนด์เนมชั้นนำ ด้วยมาตรฐาน 100+ จุดตรวจสอบ พร้อมออกใบรับรอง Certificate ID และ QR Code ตรวจสอบออนไลน์ได้ 24 ชั่วโมง',
+    'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'TRUST LAB services', 'itemListElement': [
+      offer|merge({'name': 'Photo Review (ตรวจจากรูป ไม่มีใบรับรอง)', 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': 500, 'priceCurrency': 'THB', 'minPrice': 500, 'unitText': 'item'}}),
+      offer|merge({'name': 'Authentication + Certificate 15 days (ตรวจพร้อมใบรับรอง 15 วัน)', 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': 1000, 'priceCurrency': 'THB', 'minPrice': 1000, 'unitText': 'item'}}),
+      offer|merge({'name': 'Authentication + Certificate 90 days (ตรวจพร้อมใบรับรอง 90 วัน)', 'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': 3000, 'priceCurrency': 'THB', 'minPrice': 3000, 'unitText': 'item'}}),
+    ]},
+  }]) %}
+{% elseif path == '/faq' and faq is defined %}
+  {% set questions = [] %}
+  {% for item in faq %}
+    {% set questions = questions|merge([{'@type': 'Question', 'name': item.q, 'acceptedAnswer': {'@type': 'Answer', 'text': item.a}}]) %}
+  {% endfor %}
+  {% set schemas = schemas|merge([{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': questions}]) %}
+{% elseif path == '/about' %}
+  {% set schemas = schemas|merge([{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': site ~ '/about', 'mainEntity': {'@id': org_id}}]) %}
+{% elseif path == '/contact' %}
+  {% set schemas = schemas|merge([{'@context': 'https://schema.org', '@type': 'ContactPage', 'url': site ~ '/contact', 'mainEntity': {'@id': org_id}}]) %}
+{% endif %}
+{% for schema in schemas %}
+<script type="application/ld+json">{{ schema|json_attr|raw }}</script>
+{% endfor %}

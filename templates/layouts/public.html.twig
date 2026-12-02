@@ -1,0 +1,79 @@
+{#
+  Public site layout (old app/layout.tsx + app/(public)/layout.tsx).
+  Pages set: page_title (optional), and blocks "content" / "scripts".
+#}
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="base-path" content="{{ path('') }}">
+  {% set site_title = 'TRUST LAB THAILAND | Professional Luxury Authentication Laboratory' %}
+  {% set site_desc = 'สถาบันและห้องปฏิบัติการตรวจสอบสินค้าแบรนด์เนมชั้นนำ ตรวจสอบความแท้ด้วยมาตรฐาน 100+ จุด ออกใบรับรอง E-Certificate ตรวจสอบออนไลน์ได้ 24 ชั่วโมง' %}
+  {% set seo = seo ?? {} %}
+  {% set page_name = (page_title is defined and page_title) ? page_title : (seo.title ?? null) %}
+  {% set full_title = page_name ? page_name ~ ' | TRUST LAB THAILAND' : site_title %}
+  {% set full_desc = page_description ?? seo.description ?? site_desc %}
+  {% set page_url = 'https://www.trustlabthailand.com' ~ (canonical_path ?? request.path) %}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ full_desc }}">
+  <meta name="keywords" content="ตรวจสอบสินค้าแบรนด์เนม,ตรวจกระเป๋าแบรนด์เนม,ตรวจนาฬิกาหรู,Luxury Authentication,Certificate Verification,TRUST LAB THAILAND,Siam Square One,Chanel Authentication,Hermes Authentication,Rolex Authentication,Louis Vuitton Authentication,ใบเซอร์แบรนด์เนม">
+  <meta name="author" content="TRUST LAB THAILAND">
+  <meta name="creator" content="TRUST LAB THAILAND">
+  <meta name="publisher" content="TRUST LAB THAILAND">
+  <meta name="format-detection" content="telephone=no, address=no, email=no">
+  {% set robots = seo.robots ?? 'index, follow' %}
+  <meta name="robots" content="{{ robots }}">
+  <meta name="googlebot" content="{{ robots }}, max-video-preview:-1, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta property="og:title" content="{{ full_title }}">
+  <meta property="og:description" content="{{ full_desc }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:site_name" content="TRUST LAB THAILAND">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.trustlabthailand.com/images/hero/hero-01.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TRUST LAB THAILAND Authentication Laboratory">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title }}">
+  <meta name="twitter:description" content="{{ full_desc }}">
+  <meta name="twitter:image" content="https://www.trustlabthailand.com/images/hero/hero-01.jpg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TRUST LAB">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="{{ path('logo-trust-lab.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ path('logo-trust-lab.png') }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ path('logo-trust-lab.png') }}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ path('logo-trust-lab.png') }}">
+  <link rel="manifest" href="{{ path('manifest.json') }}">
+  <link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ static('css/theme.css') }}">
+  <link rel="stylesheet" href="{{ static('css/tl.css') }}">
+  <link rel="stylesheet" href="{{ static('css/tl-pages.css') }}">
+  {% include "partials/jsonld.html.twig" %}
+  {% block head %}{% endblock %}
+</head>
+<body class="tl-page">
+  <div class="tl-public">
+    {% block content %}{% endblock %}
+  </div>
+
+  {% include "partials/cookie_consent.html.twig" %}
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="tl-toasts">
+    {% for m in messages() %}
+      <div class="toast tl-toast tl-toast-{{ m.level }}" role="status" data-autoshow="1"><div class="toast-body">{{ m.message }}</div></div>
+    {% endfor %}
+  </div>
+
+  <script src="{{ static('bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ static('js/core.js') }}"></script>
+  <script src="{{ static('js/public.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "layouts/admin.html.twig" %}
+{# Old Job List / Queue / In Progress / Completed / QR pages (drawn by static/js/adminjobs.js). #}
+
+{% block head %}<link rel="stylesheet" href="{{ static('css/adminpages.css') }}">{% endblock %}
+
+{% block content %}
+<div id="tl-ap"
+     data-page="{{ page }}"
+     data-sprite="{{ static('icons/sprite.svg') }}"
+     data-admin-base="{{ path('authenzs/administator') }}"
+     data-user-id="{{ request.user.id }}"></div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ static('js/tlkit.js') }}"></script><script src="{{ static('js/adminjobs.js') }}"></script>{% endblock %}

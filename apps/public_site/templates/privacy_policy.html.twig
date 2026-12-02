@@ -1,0 +1,60 @@
+{% extends "layouts/public.html.twig" %}
+{% set page_title = 'นโยบายความเป็นส่วนตัว (Privacy Policy)' %}
+{% set page_description = 'นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) และการใช้งานคุกกี้ของ TRUST LAB THAILAND' %}
+{# Old app/privacy-policy/page.tsx: dark page with its own small header. #}
+{% block content %}
+<div class="tl-privacy">
+  <header class="tl-privacy__bar">
+    <div class="tl-privacy__wrap tl-privacy__bar-inner">
+      <a href="{{ path('') }}" class="tl-privacy__back">{{ icon('arrow-left', '', 16) }}<span>กลับสู่หน้าหลัก</span></a>
+      <div class="tl-privacy__badge-row"><span class="tl-privacy__pdpa">PDPA Compliance</span></div>
+    </div>
+  </header>
+
+  <main class="tl-privacy__wrap tl-privacy__main">
+    <div class="tl-privacy__title">
+      <div class="tl-privacy__shield">{{ icon('shield-check', '', 32) }}</div>
+      <h1>นโยบายความเป็นส่วนตัวและการคุ้มครองข้อมูลส่วนบุคคล</h1>
+      <p>(Privacy Policy &amp; Cookie Policy) • อัปเดตล่าสุด: {{ 'now'|thaidate(true) }}</p>
+    </div>
+
+    <div class="tl-privacy__intro">
+      <p><strong>บริษัท ทรัสต์ แล็บ จำกัด (TRUST LAB THAILAND)</strong> (“บริษัทฯ” หรือ “เรา”) ตระหนักและให้ความสำคัญอย่างยิ่งต่อการคุ้มครองข้อมูลส่วนบุคคลของท่าน เพื่อให้ท่านมั่นใจได้ว่าข้อมูลส่วนบุคคลของท่านจะได้รับความคุ้มครองตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</p>
+    </div>
+
+    <section class="tl-privacy__card">
+      <h2>{{ icon('eye', '', 20) }}<span>1. ข้อมูลส่วนบุคคลที่เราเก็บรวบรวม</span></h2>
+      <ul class="tl-privacy__disc">
+        <li><strong>ข้อมูลติดต่อส่วนบุคคล:</strong> ชื่อ-นามสกุล, หมายเลขโทรศัพท์, อีเมล, LINE ID</li>
+        <li><strong>ข้อมูลการจองและธุรกรรม:</strong> ประวัติการเข้ารับบริการตรวจสินค้า, รายละเอียดสินค้าแบรนด์เนม, รูปถ่ายสินค้า, ใบเสร็จการชำระเงิน, เลขประจำตัวผู้เสียภาษี (กรณีขอใบกำกับภาษี)</li>
+        <li><strong>ข้อมูลการจัดส่ง:</strong> ชื่อและที่อยู่สำหรับการจัดส่งสินค้าคืน</li>
+        <li><strong>ข้อมูลทางเทคนิคและคุกกี้:</strong> IP Address, ชนิดของเบราว์เซอร์, บันทึกการเข้าชมเว็บไซต์ (Log Data)</li>
+      </ul>
+    </section>
+
+    <section class="tl-privacy__card">
+      <h2>{{ icon('file-text', '', 20) }}<span>2. วัตถุประสงค์ในการเก็บรวบรวมและใช้ข้อมูล</span></h2>
+      <ul class="tl-privacy__checks">
+        <li>{{ icon('check-circle-2', '', 20) }}<span>เพื่อให้บริการตรวจสอบความแท้ของสินค้าแบรนด์เนม และออกใบรับรอง Certificate (E-Certificate / Physical Card)</span></li>
+        <li>{{ icon('check-circle-2', '', 20) }}<span>เพื่อยืนยันตัวตนและการติดต่อแจ้งผลการตรวจวิเคราะห์</span></li>
+        <li>{{ icon('check-circle-2', '', 20) }}<span>เพื่อบริหารจัดการสิทธิประโยชน์สมาชิก (Membership Tier: Silver, Gold, Platinum, Partner)</span></li>
+        <li>{{ icon('check-circle-2', '', 20) }}<span>เพื่อปฏิบัติตามกฎหมายที่เกี่ยวข้องและระเบียบทางบัญชีและภาษีอากร</span></li>
+      </ul>
+    </section>
+
+    <section class="tl-privacy__card">
+      <h2>{{ icon('lock', '', 20) }}<span>3. การใช้งานคุกกี้ (Cookies Policy)</span></h2>
+      <p class="tl-privacy__text">เว็บไซต์นี้มีการใช้งานคุกกี้เพื่อจดจำการตั้งค่าการใช้งาน เพิ่มประสิทธิภาพในการเข้าชม และรวบรวมข้อมูลสถิติ ท่านสามารถเลือกตั้งค่าการยอมรับหรือปฏิเสธคุกกี้ที่ไม่จำเป็นได้ตลอดเวลาผ่านแถบการตั้งค่าคุกกี้บนเว็บไซต์</p>
+    </section>
+
+    <section class="tl-privacy__contact">
+      <h2>4. ช่องทางการติดต่อเรื่องข้อมูลส่วนบุคคล</h2>
+      <p>หากท่านมีข้อสงสัยหรือต้องการใช้สิทธิตามกฎหมาย PDPA (เช่น สิทธิในการขอเข้าถึง ขอแก้ไข หรือขอลบข้อมูลส่วนบุคคล) สามารถติดต่อได้ที่:</p>
+      <div class="tl-privacy__org">
+        <p>สถาบันตรวจวิเคราะห์สินค้าแบรนด์เนม TRUST LAB THAILAND</p>
+        <p class="tl-privacy__muted">Email: contact@trustlabthailand.com</p>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

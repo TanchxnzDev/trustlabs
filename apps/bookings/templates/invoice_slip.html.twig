@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ใบกำกับภาษีอย่างย่อ / ใบเสร็จรับเงิน - Trust Lab</title>
+<style>
+  {% include '@bookings/invoice_fonts.html.twig' %}
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'IBM Plex Sans Thai',sans-serif; font-size:11px; background:#fff; width:302px; margin:0 auto; padding:12px; color:#111; }
+  .center { text-align:center; }
+  .logo-text { font-size:16px; font-weight:800; letter-spacing:2px; }
+  .sep { border-top:1px dashed #aaa; margin:8px 0; }
+  .row { display:flex; justify-content:space-between; margin:3px 0; }
+  .label { color:#555; }
+  .total-bar { background:#f3f4f6; color:#111827; border:1px solid #d1d5db; border-top:2px solid #111827; padding:6px 8px; font-size:13px; font-weight:700; display:flex; justify-content:space-between; margin-top:8px; border-radius:4px; }
+  .footer { font-size:9px; color:#666; text-align:center; margin-top:12px; }
+  @media print { @page { margin:0; size:80mm auto; } body { padding:4px; } }
+</style>
+</head>
+<body>
+<div class="center">
+  <img src="{{ logo }}" alt="Trust Lab" style="height:32px;margin-bottom:4px;" />
+  <div class="logo-text">TRUST LAB THAILAND</div>
+</div>
+<div class="sep"></div>
+<div class="center" style="font-size:12px;font-weight:700;margin:4px 0;">ใบกำกับภาษีอย่างย่อ / ใบเสร็จรับเงิน</div>
+<div class="row"><span class="label">เลขที่:</span><span style="font-weight:700;">{{ rc_no }}</span></div>
+<div class="row"><span class="label">วันที่:</span><span>{{ date }} {{ time }}</span></div>
+<div class="row"><span class="label">พนักงานขาย:</span><span>{{ seller }}</span></div>
+<div class="sep"></div>
+<div class="row" style="font-weight:700;border-bottom:1px solid #ddd;padding-bottom:2px;">
+  <span>รายการ</span><span>จำนวน</span><span>รวม</span>
+</div>
+{% for r in slip_rows %}
+<div style="display:flex;justify-content:space-between;margin:3px 0;">
+  <span>{{ r.name }}</span>
+  <span>{{ r.qty }} x ฿{{ r.price }}</span>
+  <span style="font-weight:700;">฿{{ r.amount }}</span>
+</div>
+{% else %}
+<div style="display:flex;justify-content:space-between;margin:3px 0;">
+  <span>ตรวจสอบสินค้า ({{ pbrand }} {{ pmodel }})</span>
+  <span>1</span>
+  <span style="font-weight:700;">฿{{ total }}</span>
+</div>
+{% endfor %}
+<div class="sep"></div>
+<div class="row"><span class="label">รวมเป็นเงิน:</span><span>฿{{ subtotal }}</span></div>
+<div class="row"><span class="label">ส่วนลด:</span><span>฿{{ discount }}</span></div>
+<div class="row"><span class="label">จำนวนเงินหลังหักส่วนลด:</span><span>฿{{ after }}</span></div>
+<div class="row"><span class="label">ภาษีมูลค่าเพิ่ม 7%:</span><span>฿{{ vat }}</span></div>
+
+<div class="total-bar">
+  <span>รวมทั้งสิ้น</span>
+  <span>฿{{ total }}</span>
+</div>
+
+<div class="sep"></div>
+<div class="footer">
+  ขอบคุณที่ใช้บริการ<br>
+  THANK YOU
+</div>
+<script src="{{ static('js/print_soon.js') }}" data-delay="400"></script>
+</body>
+</html>

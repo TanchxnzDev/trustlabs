@@ -1,0 +1,31 @@
+{# Old components/public/ProcessSteps.tsx; expects "pr" = process strings. #}
+{% import "partials/heroicons.html.twig" as hi %}
+  {# ---------------- ProcessSteps ---------------- #}
+  {% set prIcons = {submit: 'shopping-bag', inspection: 'search', authentication: 'shield-check', certificate: 'document-text', return: 'cube'} %}
+  <section class="tl-process">
+    <div class="tl-container">
+      <div class="tl-process__head">
+        <h2>{{ pr.heading }}</h2>
+        <p>{{ pr.subHeading }}</p>
+      </div>
+      <div class="tl-process__grid">
+        {% for s in pr.steps %}
+          <div class="tl-process__step">
+            <div class="tl-process__circle">
+              {{ hi.svg(prIcons[s.key], 'tl-i6', 1.5) }}
+              <span class="tl-process__num">{{ s.number }}</span>
+            </div>
+            <div class="tl-process__text">
+              <h4>{{ s.title }}</h4>
+              <h3>{{ s.description }}</h3>
+              <p>{{ s.info }}</p>
+            </div>
+            {% if not loop.last %}
+              <div class="tl-process__arrow">{{ hi.svg('chevron-right', 'tl-i4') }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
